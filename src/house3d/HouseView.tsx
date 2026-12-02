@@ -24,9 +24,15 @@ import type { HouseContent } from '../house/content';
 import '../house/house.css';
 import './house.css';
 
-const TURN_PER_PX = Math.PI / 450; // a drag across 900 px turns the house all the way round
+const TURN_PER_PX = Math.PI / 450; // touch: a drag across 900 px turns the house all the way round
+const MOUSE_TURN_PER_PX = Math.PI / 700; // the mouse turns it heavier: 1400 px for a full turn
 const KEY_PAN = 60; // px per arrow press (Shift: 3x)
 const KEY_ZOOM = 1.25;
+/** Let go mid-drag and the house glides on: friction (1/s), and the slowest speeds worth a glide. */
+const GLIDE_FRICTION = 4.5;
+const GLIDE_FRICTION_HEAVY = 2.6; // a mouse-turned house carries its spin longer
+const GLIDE_MIN_TURN = 0.15; // rad/s
+const GLIDE_MIN_PAN = 30; // px/s
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isRoom = (r: string | null): r is RoomId => !!r && r in ROOMS;
 
@@ -237,8 +243,62 @@ export default function HouseView({ content }: { content: HouseContent }) {
   // Two fingers: pinch to zoom, move them together to pan. A click without a drag walks into the room
   // under the pointer.
   const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const drag = useRef<{ x: number; y: number; moved: boolean; pan: boolean; multi: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; moved: boolean; pan: boolean; multi: boolean; mouse: boolean } | null>(null);
   const pinch = useRef<{ d: number; x: number; y: number } | null>(null);
+  // the last few moves of a one-pointer drag (time, turn, pan), for the glide when it's let go
+  const trail = useRef<{ t: number; a: number; x: number; y: number }[]>([]);
+  const glide = useRef(0);
+  const stopGlide = useCallback(() => {
+    if (!glide.current) return;
+    cancelAnimationFrame(glide.current);
+    glide.current = 0;
+    stage.setDragging(false);
+  }, [stage]);
+  const startGlide = (pan: boolean, heavy = false) => {
+    const now = performance.now();
+    const recent = trail.current.filter((p) => now - p.t < 90);
+    trail.current = [];
+    if (reduced() || recent.length < 2 || now - recent[recent.length - 1].t > 60) return;
+    const span = Math.max(16, recent[recent.length - 1].t - recent[0].t) / 1000;
+    const sum = recent.slice(1).reduce((o, p) => ({ a: o.a + p.a, x: o.x + p.x, y: o.y + p.y }), { a: 0, x: 0, y: 0 });
+    let va = Math.max(-7, Math.min(7, sum.a / span)); // rad/s
+    let vx = Math.max(-3000, Math.min(3000, sum.x / span)), vy = Math.max(-3000, Math.min(3000, sum.y / span)); // px/s
+    if (pan ? Math.hypot(vx, vy) < GLIDE_MIN_PAN : Math.abs(va) < GLIDE_MIN_TURN) return;
+    stage.setDragging(true, heavy && !pan); // follow the glide closely; it does the easing
+    let last = now;
+    const step = (t: number) => {
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      const k = Math.exp(-(heavy && !pan ? GLIDE_FRICTION_HEAVY : GLIDE_FRICTION) * dt);
+      if (pan) {
+        stage.panBy(vx * dt, vy * dt);
+        vx *= k;
+        vy *= k;
+      } else {
+        useHouse.getState().spin(va * dt);
+        va *= k;
+      }
+      if (pan ? Math.hypot(vx, vy) < GLIDE_MIN_PAN : Math.abs(va) < GLIDE_MIN_TURN) {
+        glide.current = 0;
+        stage.setDragging(false);
+        return;
+      }
+      glide.current = requestAnimationFrame(step);
+    };
+    glide.current = requestAnimationFrame(step);
+  };
+  // anything else that moves the camera ends a glide
+  useEffect(() => {
+    const end = () => stopGlide();
+    addEventListener('keydown', end);
+    addEventListener('wheel', end, { passive: true });
+    return () => {
+      removeEventListener('keydown', end);
+      removeEventListener('wheel', end);
+      stopGlide();
+    };
+  }, [stopGlide]);
+  useEffect(() => stopGlide(), [view, stopGlide]);
   const local = (e: { clientX: number; clientY: number }) => {
     const r = stageRef.current!.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
@@ -249,6 +309,8 @@ export default function HouseView({ content }: { content: HouseContent }) {
   };
   const onPointerDown = useCallback((e: React.PointerEvent) => {
     if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
+    stopGlide();
+    trail.current = [];
     try {
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); // keep the drag when it leaves the canvas
     } catch {
@@ -259,9 +321,9 @@ export default function HouseView({ content }: { content: HouseContent }) {
       pinch.current = twoFingers();
       if (drag.current) drag.current.multi = true; // no click once a second finger lands
     } else if (pointers.current.size === 1) {
-      drag.current = { x: e.clientX, y: e.clientY, moved: false, pan: e.button === 2 || e.shiftKey, multi: false };
+      drag.current = { x: e.clientX, y: e.clientY, moved: false, pan: e.button === 2 || e.shiftKey, multi: false, mouse: e.pointerType === 'mouse' };
     }
-  }, []);
+  }, [stopGlide]);
   const onPointerMove = useCallback(
     (e: React.PointerEvent) => {
       const prev = pointers.current.get(e.pointerId);
@@ -280,19 +342,27 @@ export default function HouseView({ content }: { content: HouseContent }) {
       if (!d) return;
       if (!d.moved && Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) > 6) d.moved = true;
       if (!d.moved) return;
-      stage.setDragging(true);
-      if (d.pan || e.shiftKey) stage.panBy(now.x - prev.x, now.y - prev.y);
-      else spin(-(now.x - prev.x) * TURN_PER_PX);
+      stage.setDragging(true, d.mouse && !d.pan && !e.shiftKey);
+      if (e.shiftKey) d.pan = true;
+      const pan = d.pan;
+      const a = pan ? 0 : -(now.x - prev.x) * (d.mouse ? MOUSE_TURN_PER_PX : TURN_PER_PX);
+      if (pan) stage.panBy(now.x - prev.x, now.y - prev.y);
+      else spin(a);
+      const t = performance.now();
+      trail.current.push({ t, a, x: now.x - prev.x, y: now.y - prev.y });
+      while (trail.current.length && t - trail.current[0].t > 150) trail.current.shift();
     },
     [spin, stage],
   );
   const release = (e: React.PointerEvent) => {
-    pointers.current.delete(e.pointerId);
+    if (!pointers.current.delete(e.pointerId)) return null; // already released (pointerup, then lost capture)
     if (pointers.current.size < 2) pinch.current = null;
     if (pointers.current.size) return null;
     stage.setDragging(false);
     const d = drag.current;
     drag.current = null;
+    if (d?.moved && !d.multi) startGlide(d.pan, d.mouse);
+    else trail.current = [];
     return d;
   };
   const onPointerUp = useCallback(

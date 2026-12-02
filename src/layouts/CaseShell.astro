@@ -124,11 +124,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
       .closing { padding: clamp(110px, 12vw, 140px) 0 clamp(60px, 8vw, 120px); }
       .closing-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 40px; }
-      .next-title { font-weight: 600; font-size: clamp(32px, 2vw + 20px, 44px); letter-spacing: -.035em; line-height: 1.05; color: var(--ink); text-decoration: none; }
+      .next-title { font-weight: 600; font-size: clamp(32px, 2vw + 20px, 44px); letter-spacing: -.025em; line-height: 1.05; color: var(--ink); text-decoration: none; }
       .next-title span { display: inline-block; transition: transform .25s var(--ease); }
       .next-title:hover span { transform: translateX(6px); }
       .next-line { font-size: 15px; color: var(--muted); }
       .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; margin-top: clamp(56px, 7vw, 90px); font-size: 13px; color: var(--muted); }
     </style>
+    <script>
+      import { smoothScroll } from "../scripts/smooth-scroll";
+      smoothScroll();
+    </script>
   </body>
 </html>

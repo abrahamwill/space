@@ -56,14 +56,20 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
     <div class="col stack">
       <div class="stack" style="gap:16px"><span class="pillk">The field</span><h2>Farm stores win their customers in person</h2></div>
       <p>Until 2023, Gokomodo sold farm supplies wholesale, to independent farm stores across rural Kalimantan and Sumatra. GokoMart changed that: Gokomodo's own stores, selling straight to members, farmers and store owners alike, alongside the stores it still supplies. The brief from stakeholders was two products: a member app, and RMS, a backoffice where head office manages the app's content.</p>
-      <p>Before launch, we needed to know how the stores already serving these customers keep them coming back. I shaped and reviewed the research plan, guided our researcher online from Jakarta during the visits, and reviewed the findings.</p>
+      <p>Before launch, we needed to know how the stores already serving these customers keep them coming back. I shaped and reviewed the research plan, guided our field team online from Jakarta during the visits, and reviewed the findings.</p>
     </div>
 
     <div class="col stack" style="margin-top:48px">
       <span class="when">July 2023 · before launch</span>
       <h3>Six stores, up to five hours apart</h3>
-      <p>Our researcher drove across West Kalimantan to six farm stores that buy from Gokomodo. They sat one to five hours apart, and the signal dropped on the roads between them. The owners told us how they buy, sell and keep their customers, and gave feedback on a preview of the app.</p>
+      <p>A mixed team from UX and marketing drove across West Kalimantan to six farm stores that buy from Gokomodo. They sat one to five hours apart, and the signal dropped on the roads between them. The owners told us how they buy, sell and keep their customers, and gave feedback on a preview of the app.</p>
     </div>
+    <figure class="wide z field-photos" data-reveal>
+      <img class="big" src={img('field-store-inside.webp')} alt="The field team, in black Gokomodo T-shirts, inside a crowded farm store with the owner and a clerk behind the counter, shelves of seeds, pesticides and sprayers behind them" width="1600" height="1200" loading="lazy" decoding="async" />
+      <img src={img('field-dunia-tani.webp')} alt="The field team with the owners of Toko Dunia Tani in front of their shop, under woven farmers' hats" width="1200" height="900" loading="lazy" decoding="async" />
+      <img src={img('field-visit.webp')} alt="The field team with a host on the porch of a yellow house with blue window frames" width="1200" height="900" loading="lazy" decoding="async" />
+    </figure>
+    <p class="cap z"><b>The July 2023 field team.</b> UX and marketing travelled together, here with the store owners they visited. I planned the trip and guided it from Jakarta.</p>
     <div class="col stats stats3" style="margin-top:28px" data-reveal>
       <div class="stat"><b>6 of 6</b><span>ordered their own stock over WhatsApp, from a sales rep they trusted</span></div>
       <div class="stat"><b>5 of 6</b><span>kept farmers coming back with brand T&#8209;shirts. One store printed its own.</span></div>
@@ -205,10 +211,12 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
     <div class="col z stack" style="margin-top:28px">
       <p>So we cut sign-up at both doors to a phone number and an OTP, the one step that was clearly helping. The rest we collected on later visits.</p>
     </div>
-    <div class="wide z ph-slot" style="margin-top:48px">
-      <span class="tbc">add launch-day photo</span>
-      <span>A photo from the GokoMart launch event: farmers queuing to sign up, or a clerk helping one at the counter laptop.</span>
-    </div>
+    <figure class="wide z launch-photos" data-reveal>
+      <img src={img('launch-tablet.webp')} alt="At the launch, a woman taps through the sign-up form on a tablet at the Gokomodo welcome desk" width="900" height="1200" loading="lazy" decoding="async" />
+      <img src={img('launch-hall.webp')} alt="The open-sided GokoMart Bodok hall on launch day: a team member in a black Gokomodo T-shirt helps a visitor sign up on his phone beside the tablet stand" width="900" height="1200" loading="lazy" decoding="async" />
+      <img src={img('launch-phone.webp')} alt="Close-up at the tablet stand: a team member leans in to help a visitor through sign-up on his own phone" width="900" height="1200" loading="lazy" decoding="async" />
+    </figure>
+    <p class="cap z"><b>Launch day at GokoMart Bodok, October 2023.</b> Members signed up on the desk tablet or on their own phones, with our team beside them.</p>
     <div class="wide z before" data-reveal>
       <div>
         <span class="dlabel"><i>A</i>Before · app, July 2023</span>
@@ -308,7 +316,7 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
   .tag-blue { background: var(--blue); color: #fff; }
 
   .dlabel { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #fff; box-shadow: var(--hair); font-size: 13px; font-weight: 500; color: var(--ink); }
-  .dlabel i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 10px var(--mono); font-style: normal; }
+  .dlabel i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 10px var(--sans); font-style: normal; }
   .dlabel.blue i { background: var(--blue); }
 
   /* Hero: the app and the counter */
@@ -322,10 +330,21 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
   .persona.ring { box-shadow: 0 0 0 2px var(--blue); }
   .persona ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; color: var(--body); }
   .persona .ans { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.45; }
-  .persona .ans span { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .persona .ans span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 
   /* Research trips: the date line above each trip */
-  .when { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--blue); }
+  .when { font-size: 13px; font-weight: 600; letter-spacing: -.005em; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .field-photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 12px; margin: 40px auto 0; }
+  .field-photos img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; background: var(--rule); }
+  .field-photos .big { grid-row: span 2; }
+  .launch-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 48px auto 0; }
+  .launch-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; background: var(--rule); }
+  @media (max-width: 760px) {
+    .field-photos { grid-template-columns: 1fr 1fr; }
+    .field-photos .big { grid-row: auto; grid-column: span 2; }
+    .launch-photos { grid-template-columns: 1fr 1fr; }
+    .launch-photos img:first-child { grid-column: span 2; aspect-ratio: 4 / 3; }
+  }
 
   /* Surfaces */
   .surfaces { display: flex; flex-direction: column; gap: 12px; margin-top: 48px; padding: 0; list-style: none; }
@@ -334,7 +353,7 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
   .surface .nm { display: flex; flex-direction: column; gap: 4px; }
   .surface .nm b { font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
   .surface .who { font-size: 14px; line-height: 1.45; color: var(--body); }
-  .surface .who span { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .surface .who span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 3px; }
   .flow span.k { background: #e6f0ff; color: var(--blue-ink); font-weight: 500; }
   .flow span.c { background: #fff4d6; color: #8a5a00; font-weight: 500; }
   :global(.js) .surfaces[data-reveal] > li { opacity: 0; transform: translateX(-14px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 140ms); }
@@ -345,26 +364,24 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
 
   /* Decision numbers hang in the margin */
   .dec { position: relative; }
-  .dnum { position: absolute; left: -118px; top: -14px; font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.05em; color: var(--blue); }
+  .dnum { position: absolute; left: -118px; top: -14px; font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.035em; color: var(--blue); }
 
   .trio2 { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 44px; }
   .trio2 > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .trio2 :global(.win) { width: 100%; }
 
   .callout { display: flex; align-items: center; gap: 26px; padding: 24px 28px; border-radius: 14px; background: #fff; box-shadow: var(--hair); }
-  .callout b { font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; min-width: 3.1ch; }
+  .callout b { font-weight: 600; font-size: 64px; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; min-width: 3.1ch; }
   .callout span { font-size: 16px; line-height: 1.5; color: var(--body); }
 
   /* Launch day */
-  .ph-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 420px; padding: 28px; border-radius: 14px; border: 1.5px dashed #b9b9c0; background: rgba(255, 255, 255, .55); color: var(--muted); font-size: 15px; line-height: 1.5; text-align: center; }
-  .ph-slot span:last-child { max-width: 440px; }
   .before { display: grid; grid-template-columns: 260px minmax(0, 1fr) 280px; gap: 28px; align-items: start; margin-top: 56px; }
   .before > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .before :global(.win) { width: 100%; }
   .before :global(.phone) { width: 260px; }
 
   .cut { width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 14px; background: #fff; box-shadow: var(--hair); }
-  .cut-h { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .cut-h { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .cut-list { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .cut-f { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s var(--ease), opacity .35s, margin .45s; }
   .cut-f span { overflow: hidden; min-height: 0; display: block; padding: 0 12px; border-radius: 6px; line-height: 34px; font-size: 13.5px; background: var(--page); color: var(--body); position: relative; }
@@ -386,8 +403,8 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
   .bars { display: flex; flex-direction: column; gap: 18px; padding: 26px 28px; border-radius: 14px; background: #fff; box-shadow: var(--hair); }
   .brow { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; align-items: center; }
   .brow .lb { font-size: 14px; line-height: 1.35; }
-  .brow .lb b { display: block; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--muted); }
-  .bar2 { display: flex; height: 34px; border-radius: 8px; overflow: hidden; font-size: 13px; font-weight: 600; background: var(--page); }
+  .brow .lb b { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .bar2 { display: flex; height: 34px; border-radius: 8px; overflow: hidden; font-size: 13px; font-weight: 600; letter-spacing: -.005em; font-variant-numeric: tabular-nums; background: var(--page); }
   .bar2 span { display: flex; align-items: center; padding: 0 12px; white-space: nowrap; overflow: hidden; width: var(--w); transition: width 1s var(--ease); }
   .bar2 .ctr { background: var(--blue); color: #fff; }
   .bar2 .app { background: #cfe1ff; color: #0a3d8f; }
@@ -419,7 +436,6 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
     .personas { grid-template-columns: minmax(0, 1fr); }
     .before { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .before > div:first-child { align-items: center; }
-    .ph-slot { min-height: 260px; }
     .brow { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .stats3 { grid-template-columns: minmax(0, 1fr); }
     .callout { flex-direction: column; align-items: flex-start; gap: 12px; }

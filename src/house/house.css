@@ -136,7 +136,7 @@
   transition: transform .25s var(--ease), box-shadow .25s;
 }
 .hx-roomlabel button:hover { transform: translate(-50%, calc(-50% - 3px)); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 16px 32px rgba(0, 0, 0, .2); }
-.hx-roomlabel-name { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); }
+.hx-roomlabel-name { font-size: 12px; font-weight: 500; color: var(--muted); }
 .hx-roomlabel-sub { font-size: 14px; font-weight: 600; color: var(--blue-ink); }
 
 .hx-bubble { pointer-events: none; }

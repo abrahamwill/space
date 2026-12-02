@@ -2,9 +2,18 @@
   Case-study system ("2b" Mac case pages, from space-kit design/source/case-*.dc.html).
   Used only by CaseShell.astro. Bespoke sections live in each page's own <style>.
 */
-@import '@fontsource-variable/inter/wght.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
+/*
+  Inter 4.1, full Latin variable font (from inter-ui; OFL, see /fonts/Inter-LICENSE.txt).
+  Self-hosted instead of @fontsource because fontsource strips Inter's alternate letters.
+  Has the optical-size axis: Display letterforms at headline sizes, Text at body sizes.
+*/
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/InterVariable-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --ink: #151517;
@@ -23,7 +32,7 @@
   --shadow-win: 0 0 0 .5px rgba(0, 0, 0, .24), 0 2px 6px rgba(0, 0, 0, .06), 0 20px 50px rgba(0, 0, 0, .12);
   --ease: cubic-bezier(.2, .7, .25, 1);
   --sans: 'Inter Variable', Inter, system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --code: ui-monospace, SFMono-Regular, Consolas, monospace;
   --gutter: clamp(20px, 4vw, 40px);
   color-scheme: light;
 }
@@ -36,10 +45,15 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--sans);
+  font-optical-sizing: auto;
+  /* Inter alternates: single-storey a, open digits, round quotes and commas, l with a tail */
+  font-feature-settings: 'cv11', 'ss01', 'ss03', 'cv05';
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+/* Product screens copy real apps, so they keep their fonts' default letters. */
+.gk, .gmui, .nusa-ui, .ph-ui { font-feature-settings: normal; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: var(--blue-ink); }
 a:hover { color: var(--ink); }
@@ -67,11 +81,11 @@ a:hover { color: var(--ink); }
 .stack { display: flex; flex-direction: column; gap: 22px; }
 
 /* ---------- Type ---------- */
-.kick { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
-.pillk { align-self: flex-start; display: inline-flex; padding: 3px 10px; border-radius: 999px; background: #fff; box-shadow: var(--hair); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.kick { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; letter-spacing: -.005em; color: var(--muted); }
+.pillk { align-self: flex-start; display: inline-flex; padding: 3px 10px; border-radius: 999px; background: #fff; box-shadow: var(--hair); font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
 h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; }
-h1 { font-size: clamp(52px, 4vw + 28px, 96px); line-height: .95; letter-spacing: -.05em; }
-h2 { font-size: clamp(32px, 2vw + 20px, 44px); line-height: 1.04; letter-spacing: -.035em; }
+h1 { font-size: clamp(52px, 4vw + 28px, 96px); line-height: .95; letter-spacing: -.035em; }
+h2 { font-size: clamp(32px, 2vw + 20px, 44px); line-height: 1.04; letter-spacing: -.025em; }
 h3 { font-size: 22px; letter-spacing: -.02em; }
 p { margin: 0; font-size: 18px; line-height: 1.62; color: var(--body); text-wrap: pretty; }
 .lede { font-size: clamp(20px, .5vw + 18px, 24px); line-height: 1.45; color: var(--ink); letter-spacing: -.01em; }
@@ -82,7 +96,7 @@ p { margin: 0; font-size: 18px; line-height: 1.62; color: var(--body); text-wrap
 
 /* ---------- Facts row ---------- */
 .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 8px 0 0; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.meta dt { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+.meta dt { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
 .meta dd { margin: 0; font-size: 15px; line-height: 1.45; }
 @media (max-width: 720px) { .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -99,7 +113,7 @@ p { margin: 0; font-size: 18px; line-height: 1.62; color: var(--body); text-wrap
 .media img, .media video { display: block; width: 100%; height: auto; }
 
 /* ---------- Small parts ---------- */
-.tag { align-self: flex-start; font-family: var(--mono); font-size: 11px; padding: 2px 7px; border-radius: 5px; background: var(--page); color: var(--muted); }
+.tag { align-self: flex-start; font-size: 12px; font-weight: 500; padding: 2px 7px; border-radius: 5px; background: var(--page); color: var(--muted); }
 .tbc { display: inline-flex; padding: 1px 8px; border-radius: 999px; background: var(--gold-bg); color: var(--gold-ink); font-size: .78em; font-weight: 600; vertical-align: .08em; white-space: nowrap; }
 .quote { font-size: clamp(22px, 1vw + 18px, 30px); line-height: 1.3; letter-spacing: -.02em; font-weight: 500; padding-left: 22px; border-left: 3px solid var(--blue); }
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; }
@@ -113,7 +127,7 @@ p { margin: 0; font-size: 18px; line-height: 1.62; color: var(--body); text-wrap
 
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .stat { padding: 22px; border-radius: 12px; background: #fff; box-shadow: var(--hair); }
-.stat b { display: block; font-weight: 600; font-size: clamp(40px, 3vw + 20px, 56px); line-height: 1; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.stat b { display: block; font-weight: 600; font-size: clamp(40px, 3vw + 20px, 56px); line-height: 1; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.4; }
 @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 

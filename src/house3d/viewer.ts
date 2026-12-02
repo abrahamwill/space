@@ -94,6 +94,8 @@ export interface HouseView {
 const CUT_WALL = 0xece3d4;
 /** Grid the page is rebuilt on (m). Every edge of the cut is on the plan's 0.5 m module. */
 const CELL = 0.25;
+/** How far past the GLB's page the mask reaches (m): well beyond any view ray that could reach the floor. */
+const PAGE_PAD = 10;
 
 /**
  * The page the house is sunk into, rebuilt from the GLB's page_surface on a regular grid:
@@ -125,12 +127,19 @@ function sinkHouse(page: THREE.Mesh, floor: number, grid = false): { mask: THREE
       const d3 = (x - ax) * (cz - az) - (cx - ax) * (z - az);
       return !((d1 < 0 || d2 < 0 || d3 < 0) && (d1 > 0 || d2 > 0 || d3 > 0));
     });
-  const x0 = bounds.min.x, z0 = bounds.min.z, y = bounds.max.y;
-  const nx = Math.round((bounds.max.x - x0) / CELL), nz = Math.round((bounds.max.z - z0) / CELL);
+  // The GLB's page stops about 3 m past the house: about what a view ray needs to drop from the page
+  // to the floor, so turned and zoomed out, rays slipped past its edge and showed the cut's walls and
+  // floor from underneath (thin grey slivers out on the page). The mask runs PAGE_PAD further out.
+  const x0 = bounds.min.x - PAGE_PAD, z0 = bounds.min.z - PAGE_PAD, y = bounds.max.y;
+  const nx = Math.round((bounds.max.x + PAGE_PAD - x0) / CELL), nz = Math.round((bounds.max.z + PAGE_PAD - z0) / CELL);
+  const inGlb = (x: number, z: number) => x > bounds.min.x && x < bounds.max.x && z > bounds.min.z && z < bounds.max.z;
   const on: boolean[][] = [];
   for (let i = 0; i < nx; i++) {
     on.push([]);
-    for (let j = 0; j < nz; j++) on[i].push(onPage(x0 + (i + 0.5) * CELL, z0 + (j + 0.5) * CELL));
+    for (let j = 0; j < nz; j++) {
+      const x = x0 + (i + 0.5) * CELL, z = z0 + (j + 0.5) * CELL;
+      on[i].push(!inGlb(x, z) || onPage(x, z));
+    }
   }
   const at = (i: number, j: number) => i < 0 || j < 0 || i >= nx || j >= nz || on[i][j]; // outside = page
 

@@ -44,8 +44,20 @@ export function posterRect(w: number, h: number, ins: Insets) {
   return { left: ins.left + (aw - pw) / 2, top: ins.top + (ah - ph) / 2, width: pw, height: ph };
 }
 
-const MOVE_RATE = 6; // camera easing, 1/s
-const DRAG_RATE = 30; // while a finger or the mouse is moving the camera: close to direct
+/*
+ * Camera motion is a critically damped spring (eases in and out, never overshoots, and keeps its speed
+ * when the goal changes mid-move). Stiffness by what's moving it, in 1/s; settles in about 5 / value s.
+ */
+const MOVE_W = 8; // framed moves: a room, the whole house, a quarter turn, reset
+const USER_W = 16; // the visitor's own zoom and pan (wheel, keys, buttons)
+const DRAG_W = 40; // a finger or the mouse on the house: close to direct
+const HEAVY_TURN_W = 8.5; // turning with the mouse: the house lags the pointer a touch, as if it had weight
+
+/** One step of a critically damped spring from x (velocity v) toward g. Exact, so stable at any dt. */
+function spring(x: number, v: number, g: number, w: number, dt: number) {
+  const c1 = x - g, c2 = v + w * c1, e = Math.exp(-w * dt);
+  return { x: g + (c1 + c2 * dt) * e, v: (c2 - w * (c1 + c2 * dt)) * e };
+}
 /** The visitor's zoom, as a factor on the poster's zoom (whatever view they're in). */
 const MIN_ZOOM = 0.55, MAX_ZOOM = 6;
 
@@ -74,6 +86,7 @@ export class Stage {
   private el = 0; // elevation (rad)
   private az0 = 0; // hero azimuth (rad)
   private posterCentre = new THREE.Vector3();
+  private houseCentre = new THREE.Vector3(); // the turning pivot for the whole-house view
   private posterWidth = 1; // m
   private corners: THREE.Vector3[] = [];
   private pose: Pose | null = null;
@@ -87,6 +100,11 @@ export class Stage {
   private pan = new THREE.Vector3(); // added to the framed view's target, along the ground
   private panReach = 8; // m: how far the pan may go (about the house's half diagonal)
   private dragging = false;
+  private heavy = false; // the drag is a mouse turn: HEAVY_TURN_W on the angle
+  private snappy = false; // the visitor's own zoom/pan: USER_W instead of MOVE_W
+  private vel = { t: new THREE.Vector3(), z: 0, az: 0 }; // pose velocity (target m/s, log zoom /s, rad/s)
+  /** While a zoom eases in: the world point that stays under the pointer, and where the pointer is. */
+  private anchor: { p: THREE.Vector3; sx: number; sy: number } | null = null;
   /** Called when the visitor's zoom or pan changes (true: away from the framed view). */
   onUserChange: ((moved: boolean) => void) | null = null;
 
@@ -110,8 +128,10 @@ export class Stage {
   /** Move the camera to a view (eased unless `jump` or reduced motion). */
   go(goal: Goal, jump = false) {
     this.goal = goal;
+    this.anchor = null;
+    this.snappy = false;
     if (!this.init()) return;
-    if (jump) this.pose = this.solve(goal);
+    if (jump) this.settle(this.solve(goal));
     this.view!.kick();
   }
 
@@ -119,7 +139,7 @@ export class Stage {
     this.w = w;
     this.h = h;
     if (!this.init() || !this.goal) return;
-    this.pose = this.solve(this.goal); // a resize jumps straight to the new framing
+    this.settle(this.solve(this.goal)); // a resize jumps straight to the new framing
     this.apply();
   }
 
@@ -129,10 +149,17 @@ export class Stage {
     const base = this.frame0(this.goal);
     const z = this.zoomOf(base);
     const pz = this.posterZoom(this.goal.insets(this.w, this.h));
+    // the point under the pointer as the visitor sees it now (mid-move too), kept there at the new zoom
+    const shown = this.pose ?? this.solve(this.goal);
+    const at = this.unplace(sx, sy, shown);
     this.userZoom = Math.min(MAX_ZOOM * pz, Math.max(MIN_ZOOM * pz, z * f)) / base.zoom;
-    const z2 = this.zoomOf(base);
-    const k = 1 / z - 1 / z2;
-    this.moveTarget((sx - this.w / 2) * k, -(sy - this.h / 2) * k, base.az);
+    const want = this.place(at, sx, sy, this.zoomOf(base), base.az).sub(base.target);
+    const { r, u } = this.basis(base.az);
+    this.pan.set(0, 0, 0);
+    this.moveTarget(want.dot(r), want.dot(u), base.az);
+    const clamped = this.pan.length() >= this.panReach - 1e-6;
+    this.anchor = clamped || Math.abs(shown.az - base.az) > 1e-3 || this.dragging ? null : { p: at, sx, sy };
+    this.snappy = true;
     this.changed();
   }
 
@@ -142,20 +169,26 @@ export class Stage {
     const base = this.frame0(this.goal);
     const z = this.zoomOf(base);
     this.moveTarget(-dx / z, dy / z, base.az);
+    this.anchor = null;
+    this.snappy = true;
     this.changed();
   }
 
   /** Back to the framed view (no zoom or pan of the visitor's own). */
   resetView() {
     if (this.userZoom === 1 && this.pan.lengthSq() === 0) return;
+    this.anchor = null;
+    this.snappy = false;
     this.userZoom = 1;
     this.pan.set(0, 0, 0);
     this.changed();
   }
 
   /** A pointer is moving the camera: follow it closely instead of easing. */
-  setDragging(on: boolean) {
+  setDragging(on: boolean, heavy = false) {
     this.dragging = on;
+    this.heavy = on && heavy;
+    if (on) this.anchor = null;
   }
 
   /** How far the visitor has zoomed, relative to the framed view (1 = as framed). */
@@ -218,6 +251,20 @@ export class Stage {
     };
   }
 
+  /** The world point (on the plane through the target) at canvas px (sx, sy) in pose `pose`. */
+  private unplace(sx: number, sy: number, pose: Pose) {
+    const { r, u } = this.basis(pose.az);
+    return pose.target.clone().addScaledVector(r, (sx - this.w / 2) / pose.zoom).addScaledVector(u, -(sy - this.h / 2) / pose.zoom);
+  }
+
+  /** Jump to a pose, at rest. */
+  private settle(p: Pose) {
+    this.pose = p;
+    this.vel.t.set(0, 0, 0);
+    this.vel.z = this.vel.az = 0;
+    this.anchor = null;
+  }
+
   /** Camera target that puts world point `p` at canvas px (sx, sy). */
   private place(p: THREE.Vector3, sx: number, sy: number, zoom: number, az: number) {
     const { r, u } = this.basis(az);
@@ -229,14 +276,14 @@ export class Stage {
   }
 
   /** The view with the visitor's zoom and pan on top. */
-  private solve(g: Goal): Pose {
-    const base = this.frame0(g);
+  private solve(g: Goal, az?: number): Pose {
+    const base = this.frame0(g, az);
     return { target: base.target.add(this.pan), zoom: this.zoomOf(base), az: base.az };
   }
 
-  /** The framed view: the poster, the whole house, or a room. */
-  private frame0(g: Goal): Pose {
-    const az = this.az0 + (g.rot * Math.PI) / 2 + g.tilt;
+  /** The framed view: the poster, the whole house, or a room (at angle `az`, default the goal's). */
+  private frame0(g: Goal, azAt?: number): Pose {
+    const az = azAt ?? this.az0 + (g.rot * Math.PI) / 2 + g.tilt;
     const ins = g.insets(this.w, this.h);
     const free = (ins: Insets) => ({ x: ins.left + (this.w - ins.left - ins.right) / 2, y: ins.top + (this.h - ins.top - ins.bottom) / 2 });
     if (g.kind === 'room' || g.phoneRoom) {
@@ -247,39 +294,63 @@ export class Stage {
       const f = free(ins);
       return { target: this.place(c, f.x, f.y, zoom, az), zoom, az };
     }
-    const quarter = ((g.rot % 4) + 4) % 4;
+    // The whole house: the poster's framing at the hero angle; turning (any amount) spins the house about
+    // its own centre, held where the poster puts it, at the same zoom. (It used to refit the house past
+    // 45°, so turning also zoomed in and out; the house takes about the same room at every angle.)
     const pz = this.posterZoom(ins);
-    if (quarter === 0) {
-      // the poster's own framing (tilt turns the house around the poster's centre)
-      const p = posterRect(this.w, this.h, ins);
-      return { target: this.place(this.posterCentre, p.left + p.width / 2, p.top + p.height / 2, pz, az), zoom: pz, az };
-    }
-    const { r, u } = this.basis(az);
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const c of this.corners) {
-      const sx = c.dot(r), sy = c.dot(u);
-      x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
-    }
-    const aw = this.w - ins.left - ins.right, ah = this.h - ins.top - ins.bottom;
-    const zoom = Math.min(pz, aw / (x1 - x0), ah / (y1 - y0));
-    const centre = r.clone().multiplyScalar((x0 + x1) / 2).addScaledVector(u, (y0 + y1) / 2);
-    const f = free(ins);
-    return { target: this.place(centre, f.x, f.y, zoom, az), zoom, az };
+    const p = posterRect(this.w, this.h, ins);
+    const hero = this.place(this.posterCentre, p.left + p.width / 2, p.top + p.height / 2, pz, this.az0);
+    const b0 = this.basis(this.az0);
+    const d = this.houseCentre.clone().sub(hero);
+    const hx = this.w / 2 + d.dot(b0.r) * pz, hy = this.h / 2 - d.dot(b0.u) * pz;
+    return { target: this.place(this.houseCentre, hx, hy, pz, az), zoom: pz, az };
   }
 
   private step(dt: number): boolean {
     if (!this.init() || !this.goal) return false;
     const goal = this.solve(this.goal);
-    if (!this.pose || this.instant) this.pose = goal;
-    const p = this.pose;
-    const k = 1 - Math.exp(-(this.dragging ? DRAG_RATE : MOVE_RATE) * dt);
-    p.target.lerp(goal.target, k);
-    p.zoom += (goal.zoom - p.zoom) * k;
-    p.az += (goal.az - p.az) * k;
-    const done = p.target.distanceTo(goal.target) * goal.zoom < 0.3 && Math.abs(goal.zoom / p.zoom - 1) < 0.002 && Math.abs(goal.az - p.az) < 0.002;
-    if (done) this.pose = goal;
+    if (!this.pose || this.instant) {
+      this.settle(goal);
+      this.apply();
+      return false;
+    }
+    const p = this.pose, v = this.vel;
+    const w = this.dragging ? DRAG_W : this.snappy ? USER_W : MOVE_W;
+    dt = Math.min(dt, 0.05); // a stalled tab resumes where it was, not at the end
+    // zoom in log space, so zooming in and out feel the same speed
+    const z = spring(Math.log(p.zoom), v.z, Math.log(goal.zoom), w, dt);
+    p.zoom = Math.exp(z.x);
+    v.z = z.v;
+    // The target is the goal's framing at the angle on screen, plus an offset that eases away. Turning
+    // moves the framing itself, so the house turns about its pivot however far the angle lags its goal
+    // (springing the target on its own toward the goal's angle made the house wobble off its pivot).
+    // A new goal (a room, a pan) shows up as an offset from the framing, and eases out.
+    const off = p.target.clone().sub(this.solve(this.goal, p.az).target);
+    const a = spring(p.az, v.az, goal.az, this.heavy ? HEAVY_TURN_W : w, dt);
+    p.az = a.x;
+    v.az = a.v;
+    let offLeft = 0;
+    if (this.anchor) {
+      // keep the point under the pointer still while the zoom eases (the goal puts it there too)
+      p.target.copy(this.place(this.anchor.p, this.anchor.sx, this.anchor.sy, p.zoom, p.az));
+      v.t.set(0, 0, 0);
+    } else {
+      for (const k of ['x', 'y', 'z'] as const) {
+        const s = spring(off[k], v.t[k], 0, w, dt);
+        off[k] = s.x;
+        v.t[k] = s.v;
+      }
+      p.target.copy(this.solve(this.goal, p.az).target).add(off);
+      offLeft = off.length();
+    }
+    // (an anchored target can differ from the goal's only along the view direction, which doesn't show)
+    const still =
+      Math.abs(goal.zoom / p.zoom - 1) < 0.001 && Math.abs(v.z) < 0.002 &&
+      Math.abs(goal.az - p.az) < 0.001 && Math.abs(v.az) < 0.002 &&
+      (!!this.anchor || (offLeft * goal.zoom < 0.3 && v.t.length() * goal.zoom < 4));
+    if (still) this.settle(goal);
     this.apply();
-    return !done;
+    return !still;
   }
 
   private apply() {
@@ -350,6 +421,7 @@ export class Stage {
     }
     const all = new THREE.Box3().setFromPoints(this.corners);
     const centre = all.getCenter(new THREE.Vector3());
+    this.houseCentre.copy(centre);
     this.panReach = Math.hypot(all.max.x - all.min.x, all.max.z - all.min.z) / 2;
     const camPos = cam.getWorldPosition(new THREE.Vector3());
     const axisPoint = camPos.clone().addScaledVector(toCam, -centre.clone().sub(camPos).dot(toCam.clone().negate()));

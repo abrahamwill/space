@@ -60,5 +60,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       html.in-house { overflow: hidden; }
       html.house-loading, html.house-loading a { cursor: progress; }
     </style>
+    <script>
+      import { smoothScroll } from "../scripts/smooth-scroll";
+      smoothScroll();
+    </script>
   </body>
 </html>
