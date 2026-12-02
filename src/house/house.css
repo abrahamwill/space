@@ -479,6 +479,7 @@
 
 .hx-thumb { border-radius: 10px; overflow: hidden; background: #f2f2f4; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .14); }
 .hx-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.hx-thumb-stage { position: relative; aspect-ratio: 16 / 10; }
 .hx-thumb-empty { display: grid; place-items: center; aspect-ratio: 16 / 10; background: linear-gradient(160deg, #e9f6ec, #f6f1e6); font-size: 12px; color: var(--muted-2); }
 
 .hx-metrics { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

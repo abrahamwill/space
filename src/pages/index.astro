@@ -9,6 +9,8 @@ import Space from '../layouts/Space.astro';
 import PeekWin, { type WinData } from '../components/home/PeekWin.astro';
 import NowPlaying from '../components/home/NowPlaying.astro';
 import { site, lab, houseHref } from '../data/site';
+import ThumbStage from '../components/ThumbStage.astro';
+import { stageFor } from '../data/thumbStages';
 // The Pinwheel house (House v2): a still of the live 3D (scripts/render-house3d-poster.mjs), so the
 // 3D that fades in over it lines up exactly.
 import housePoster from '../assets/house/hero-p2.png';
@@ -161,7 +163,9 @@ const mockRows = ['#ffd166', '#ff8fa3', '#7cc3fb', '#8ee09b', '#c9a7ff'];
         return (
           <Tag class:list={['wcard', 'wcard-lead', { 'is-soon': !lead.data.published }]} href={lead.data.published ? `/work/${lead.id}` : undefined}>
             <div class="bar wbar"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="fname">{lead.data.short ?? lead.data.company}</span></div>
-            {lead.data.thumb ? (
+            {stageFor(lead.id) ? (
+              <div class="wthumb wthumb-lead"><ThumbStage id={stageFor(lead.id)!} /></div>
+            ) : lead.data.thumb ? (
               <div class="wthumb wthumb-lead"><img src={lead.data.thumb} alt="" loading="lazy" decoding="async" style={`object-position:${lead.data.thumbPosition}`} /></div>
             ) : (
               <div class="wthumb wthumb-lead mock" aria-hidden="true">
@@ -190,7 +194,7 @@ const mockRows = ['#ffd166', '#ff8fa3', '#7cc3fb', '#8ee09b', '#c9a7ff'];
             <Tag class:list={['wcard', { 'is-soon': !w.data.published }]} href={w.data.published ? `/work/${w.id}` : undefined}>
               <div class="bar wbar"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="fname">{w.data.short ?? w.data.company}</span></div>
               <div class="wthumb">
-                {w.data.thumb ? <img src={w.data.thumb} alt="" loading="lazy" decoding="async" style={`object-position:${w.data.thumbPosition}`} /> : <span class="wthumb-empty">Coming soon</span>}
+                {stageFor(w.id) ? <ThumbStage id={stageFor(w.id)!} /> : w.data.thumb ? <img src={w.data.thumb} alt="" loading="lazy" decoding="async" style={`object-position:${w.data.thumbPosition}`} /> : <span class="wthumb-empty">Coming soon</span>}
               </div>
               <div class="wtext wtext-sm">
                 <div class="wtext-main">
@@ -218,7 +222,7 @@ const mockRows = ['#ffd166', '#ff8fa3', '#7cc3fb', '#8ee09b', '#c9a7ff'];
     <ul class="lab-row z" role="list">
       {labItems.map((it) => (
         <li class="lab-item" data-panel-host data-reveal>
-          <PeekWin win={it.win} h={190} class="fx lw" controls="win-modal" />
+          <PeekWin win={it.win} h={190} class="fx lw" controls="win-modal" stage />
           <div class="lab-cap"><span class="lab-t">{it.win.title}</span><span class="lab-l">{it.line}</span></div>
           <div class="panel" data-panel hidden></div>
         </li>

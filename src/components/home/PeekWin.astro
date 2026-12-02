@@ -4,6 +4,8 @@
  * The button carries the modal's content in data attributes; the home script reads them.
  */
 import Peek from './Peek.astro';
+import ThumbStage from '../ThumbStage.astro';
+import { stageFor } from '../../data/thumbStages';
 
 export interface WinData {
   kind: 'proto' | 'pet' | 'voice';
@@ -20,8 +22,10 @@ interface Props {
   controls?: string;
   class?: string;
   style?: string;
+  /** Show the project's animated device stage (the shared thumbnail) instead of the peek. */
+  stage?: boolean;
 }
-const { win, h, controls, class: className, style } = Astro.props;
+const { win, h, controls, class: className, style, stage = false } = Astro.props;
 ---
 <div class:list={['pw', className]} style={style}>
   <button
@@ -34,7 +38,7 @@ const { win, h, controls, class: className, style } = Astro.props;
   >
     <span class="bar pw-bar"><span class="lights" aria-hidden="true"><span></span><span></span><span></span></span><span class="fname">{win.file}</span></span>
     <span class="pw-body" style={`height:${h}px`}>
-      <Peek kind={win.kind} />
+      {stage && stageFor(win.kind) ? <ThumbStage id={stageFor(win.kind)!} /> : <Peek kind={win.kind} />}
       <span class="pw-play" aria-hidden="true"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 0 L10 6 L1 12 Z" fill="#151517"></path></svg></span>
       <span class="pw-prog" aria-hidden="true"><i></i></span>
     </span>

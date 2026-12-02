@@ -4,12 +4,16 @@
  */
 import { useState } from 'react';
 import type { HouseContent } from './content';
+import { stageFor, stageHTML } from '../data/thumbStages';
+import '../styles/thumb-stage.css';
 
 /**
- * The project's picture: a plain rounded screenshot (the window around it is chrome enough), or a soft
- * tile when there isn't one yet.
+ * The project's picture: its animated device stage (the same thumbnail as the home page), else a plain
+ * rounded screenshot, or a soft tile when there isn't one yet.
  */
-function Thumb({ title, src, position }: { title: string; src?: string; position?: string }) {
+function Thumb({ title, src, position, stage }: { title: string; src?: string; position?: string; stage?: string }) {
+  const id = stage ? stageFor(stage) : undefined;
+  if (id) return <div className="hx-thumb hx-thumb-stage" aria-hidden="true" dangerouslySetInnerHTML={{ __html: stageHTML(id) }} />;
   return (
     <div className="hx-thumb" aria-hidden="true">
       {src ? <img src={src} alt="" style={{ objectPosition: position }} /> : <div className="hx-thumb-empty">{title}</div>}
@@ -77,7 +81,7 @@ function Folders({ content }: { content: HouseContent }) {
         ))}
       </div>
       <div className="hx-folder" role="tabpanel">
-        <Thumb title={w.short ?? w.company} src={w.thumb} position={w.thumbPosition} />
+        <Thumb title={w.short ?? w.company} src={w.thumb} position={w.thumbPosition} stage={w.slug} />
         <Head label={`${w.company} · ${w.role} · ${w.year}`} title={w.published ? w.title : w.summary} />
         {w.published && <p>{w.tldr ?? w.summary}</p>}
         {w.published && w.metrics.length > 0 && (
@@ -184,7 +188,7 @@ export function WindowBody({ id, content, deck }: { id: string; content: HouseCo
               <ul className="hx-chips">
                 {['Comments', 'Touch hints', 'Guided flows', 'Versioning', 'Present mode'].map((c) => <li key={c}>{c}</li>)}
               </ul>
-              <Thumb title="Prototype Hub" src="/images/lab/prototype-hub-cover.webp" position="top left" />
+              <Thumb title="Prototype Hub" src="/images/lab/prototype-hub-cover.webp" position="top left" stage="proto" />
               <div className="hx-actions">
                 <a className="hx-btn" href="/work/prototype-hub">Read the case study</a>
               </div>
@@ -193,7 +197,7 @@ export function WindowBody({ id, content, deck }: { id: string; content: HouseCo
         />
       );
     case 'arcade':
-      return <LabItem content={content} index={1} extra={<Thumb title="Pet game" src="/images/lab/pet-game-cover.webp" />} />;
+      return <LabItem content={content} index={1} extra={<Thumb title="Pet game" src="/images/lab/pet-game-cover.webp" stage="pet" />} />;
     case 'voice':
       return <LabItem content={content} index={2} />;
     case 'whiteboard':

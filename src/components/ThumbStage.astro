@@ -1,0 +1,20 @@
+---
+/**
+ * A project thumbnail as an animated device stage (see src/data/thumbStages.ts).
+ * Fills its parent, which needs a size and `position: relative`.
+ */
+import '../styles/thumb-stage.css';
+import { stageHTML, type StageId } from '../data/thumbStages';
+
+interface Props { id: StageId }
+const { id } = Astro.props;
+---
+<Fragment set:html={stageHTML(id)} />
+
+<script>
+  // Pause each stage while it's off screen, so only the thumbnails being looked at animate.
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle('is-off', !e.isIntersecting);
+  });
+  document.querySelectorAll('.ts-wrap').forEach((el) => io.observe(el));
+</script>
