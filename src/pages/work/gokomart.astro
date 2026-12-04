@@ -1,25 +1,25 @@
 ---
 /**
- * Case study: GokoMart, 0 to 1 (Gokomodo). From the canvas boards Case-GokoMart-Mac and -Mobile.
- * Coded, animated screens live in src/components/goko/ (portal home, RMS customers, add GokoKoins,
- * claim voucher); the app screens and the 2023 sign-up forms are stills from Gokomodo's Figma release
- * files. All names, phone numbers and amounts in the screens are design mock data.
- * [Bracketed] gold chips are for the owner to confirm before publishing.
+ * Case study: GokoMart, told as one line from the brief to the results: an agricommerce brief,
+ * a field trip that showed prices were too thin to lead with, the decision to lead with loyalty (and
+ * the condition negotiated to open prices later), what it took in a store-first service, launch day,
+ * and the WhatsApp-first way to order. The previous version ("Two doors to one farm store") is kept
+ * unlisted at gokomart-v1.astro. Numbers are from Gokomodo's 2023–2025 reports, approved by the owner.
  */
 import CaseShell from '../../layouts/CaseShell.astro';
 import Win from '../../components/case2/Win.astro';
 import Phone from '../../components/case2/Phone.astro';
 import PortalHome from '../../components/goko/PortalHome.astro';
-import RmsCustomers from '../../components/goko/RmsCustomers.astro';
 import AddKoins from '../../components/goko/AddKoins.astro';
 import ClaimVoucher from '../../components/goko/ClaimVoucher.astro';
+import WaChat from '../../components/goko/WaChat.astro';
 
 const img = (f: string) => `/images/work/gokomart/${f}`;
 const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 'Kecamatan', 'Kelurahan/Desa'];
 ---
 <CaseShell
   title="GokoMart, 0 to 1"
-  description="Case study: GokoMart at Gokomodo. Moving from wholesale to its own stores, Gokomodo asked for a farmer app and a backoffice; research into how farm stores keep their customers showed an app alone would miss many of them, so we added a portal for the store crew. Today most members come in through the counter."
+  description="Case study: GokoMart at Gokomodo. Asked for a farm-supply shop in an app, we found prices were too thin to lead with, so we made the app loyalty-first, hid prices until loyalty proves itself, and made the store counter and WhatsApp ways into the same programme."
   crumb="GokoMart"
   next={{ href: '/work/prototype-hub', title: 'Prototype Hub', line: 'Lab · one place where my product team finds, tours and discusses every AI-built prototype.' }}
 >
@@ -29,261 +29,265 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
     <div class="col z stack" style="gap:26px">
       <a class="back" href="/#work">← All work</a>
       <span class="kick">Case study · GokoMart, 0 to 1 · Gokomodo</span>
-      <h1>Two doors to one farm store</h1>
-      <p class="lede">Gokomodo sold farm supplies to stores. With GokoMart, it opened stores of its own, and the brief asked for a member app and a dashboard to run it. But farm stores win their customers in person, and only some of them would use an app on their own. So we designed a third product, for the store crew, to serve the rest.</p>
+      <h1>A farm store app that leads with loyalty, not price</h1>
+      <p class="lede">GokoMart was briefed as a farm-supply shop in an app. Our field research showed that on margins this thin, a price we showed first was a price a competitor would beat. So we made the app loyalty-first, hid prices until loyalty proves itself, and let members reach the same programme at the store counter and on WhatsApp.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Design lead: research, planning and review for a team of 4 designers</dd></div>
+        <div><dt>Role</dt><dd>Design lead: research, product decisions and review for a team of 4 designers</dd></div>
         <div><dt>Time</dt><dd>2023–2025; 3 months from request to MVP</dd></div>
-        <div><dt>Surfaces</dt><dd>Farmer app and HQ backoffice, plus a store-crew portal</dd></div>
+        <div><dt>Surfaces</dt><dd>Member app and HQ backoffice, plus a store-crew portal and WhatsApp ordering</dd></div>
         <div><dt>Scale</dt><dd>55+ stores today, up from 23+ at the end of 2025</dd></div>
       </dl>
     </div>
-    <div class="wide z doors" data-reveal>
-      <div class="door">
-        <span class="dlabel"><i>1</i>The app</span>
+    <div class="wide z hero-trio" data-reveal>
+      <div>
+        <span class="dlabel"><i>1</i>Home: coins, missions, vouchers</span>
         <Phone src={img('app-home.webp')} alt="Gokomodo App home for a member: a GokoKoins balance of 5,100, mission cards, vouchers to exchange coins for, and how-it-works cards" width={359} height={1264} top={63} bottom={68} screen={600} auto />
       </div>
-      <div class="door">
-        <span class="dlabel blue"><i>2</i>The store counter</span>
-        <Win title="GokoMart Portal · Home"><PortalHome /></Win>
+      <div>
+        <span class="dlabel"><i>2</i>Shopping: stock, no prices</span>
+        <Phone src={img('app-catalog-noprice-products.webp')} alt="Gokomodo App catalogue for GokoHub Bodok: products with a photo, a name and only their stock, such as Stok Tersedia (in stock) or Habis (sold out), and an Add button. No prices." width={360} height={779} top={96} bottom={62} screen={600} auto />
+      </div>
+      <div>
+        <span class="dlabel"><i>3</i>The total, in a chat</span>
+        <Phone src={img('app-whatsapp-order.webp')} alt="WhatsApp chat with Gokomodo's business account, with the order already written from the app's cart: Halo Gokomodo! The member's name, the store, and the products with quantities." width={375} height={812} screen={650} />
       </div>
     </div>
-    <p class="cap z"><b>Two ways into one service.</b> Members who are at home on their phones use the app. Members who aren't go through the store crew, who use this portal at the counter. Both from the first release, designed by July 2023 and launched that October. Press a job on the portal to log it.</p>
+    <p class="cap z"><b>Loyalty up front, the price in a conversation.</b> The app opens on what a member has earned and can earn. The catalogue shows what's in stock at their GokoMart, and the cart sends the order to WhatsApp, where our admin confirms it and the total.</p>
   </section>
 
-  <!-- The field -->
+  <!-- 1. The brief -->
   <section class="sec">
     <div class="col stack">
-      <div class="stack" style="gap:16px"><span class="pillk">The field</span><h2>Farm stores win their customers in person</h2></div>
-      <p>Until 2023, Gokomodo sold farm supplies wholesale, to independent farm stores across rural Kalimantan and Sumatra. GokoMart changed that: Gokomodo's own stores, selling straight to members, farmers and store owners alike, alongside the stores it still supplies. The brief from stakeholders was two products: a member app, and RMS, a backoffice where head office manages the app's content.</p>
-      <p>Before launch, we needed to know how the stores already serving these customers keep them coming back. I shaped and reviewed the research plan, guided our field team online from Jakarta during the visits, and reviewed the findings.</p>
+      <div class="stack" style="gap:16px"><span class="pillk">The brief</span><h2>A farm-supply shop, in an app</h2></div>
+      <span class="when">June 2023</span>
+      <p>Until 2023, Gokomodo sold farm supplies wholesale to independent farm stores across rural Kalimantan and Sumatra. GokoMart changed that: Gokomodo's own stores, selling straight to farmers and store owners. The stores are the business, and the app was meant to support them.</p>
+      <p>The brief was an agricommerce app: browse the catalogue, see the prices, order from your phone, with a loyalty programme of coins, missions and vouchers as one of its features. Behind it, RMS, a backoffice where head office runs the catalogue and the programme.</p>
+      <p>Before building it, we needed to know how farm stores already sell to these customers, and what keeps them coming back. I shaped the research plan, guided our field team online from Jakarta during the visits, and reviewed the findings.</p>
     </div>
+  </section>
 
-    <div class="col stack" style="margin-top:48px">
-      <span class="when">July 2023 · before launch</span>
-      <h3>Six stores, up to five hours apart</h3>
-      <p>A mixed team from UX and marketing drove across West Kalimantan to six farm stores that buy from Gokomodo. They sat one to five hours apart, and the signal dropped on the roads between them. The owners told us how they buy, sell and keep their customers, and gave feedback on a preview of the app.</p>
+  <!-- 2. The field -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The field</span><h2>Six stores, up to five hours apart</h2></div>
+      <span class="when">July 2023</span>
+      <p>A mixed team from UX and marketing drove across West Kalimantan to six farm stores that buy from Gokomodo, one to five hours apart, with the signal dropping on the roads between them. The owners told us how they buy, sell and keep their customers, and tried a preview of the app.</p>
     </div>
     <figure class="wide z field-photos" data-reveal>
       <img class="big" src={img('field-store-inside.webp')} alt="The field team, in black Gokomodo T-shirts, inside a crowded farm store with the owner and a clerk behind the counter, shelves of seeds, pesticides and sprayers behind them" width="1600" height="1200" loading="lazy" decoding="async" />
       <img src={img('field-dunia-tani.webp')} alt="The field team with the owners of Toko Dunia Tani in front of their shop, under woven farmers' hats" width="1200" height="900" loading="lazy" decoding="async" />
       <img src={img('field-visit.webp')} alt="The field team with a host on the porch of a yellow house with blue window frames" width="1200" height="900" loading="lazy" decoding="async" />
     </figure>
-    <p class="cap z"><b>The July 2023 field team.</b> UX and marketing travelled together, here with the store owners they visited. I planned the trip and guided it from Jakarta.</p>
-    <div class="col stats stats3" style="margin-top:28px" data-reveal>
+    <p class="cap z"><b>The July 2023 field team</b>, with the store owners they visited.</p>
+    <div class="col z stats stats3" style="margin-top:28px" data-reveal>
       <div class="stat"><b>6 of 6</b><span>ordered their own stock over WhatsApp, from a sales rep they trusted</span></div>
-      <div class="stat"><b>5 of 6</b><span>kept farmers coming back with brand T&#8209;shirts. One store printed its own.</span></div>
+      <div class="stat"><b>5 of 6</b><span>kept farmers coming back with brand T&#8209;shirts</span></div>
       <div class="stat"><b>4 of 6</b><span>kept their books on paper, and farmers mostly paid in cash</span></div>
     </div>
-    <div class="col stack" style="margin-top:28px">
-      <p>Everything ran through people. Loyalty meant a shirt handed over the counter, not points in an app.</p>
-      <p><b>Brands had already tried apps.</b> One owner told us about a supplier's loyalty app, with vouchers farmers scanned on their phones. It failed, because most farmers didn't own a smartphone.</p>
-    </div>
-
-    <div class="col stack" style="margin-top:64px">
-      <h3>Two kinds of members</h3>
-      <p>Across our visits, the people GokoMart would serve split two ways. A younger farmer already bought things on e-commerce apps like Shopee. An older farmer still used a basic phone, for calls and SMS only. An app would reach the first easily. It couldn't reach the second at all.</p>
-    </div>
-    <div class="col personas" data-reveal>
-      <div class="persona ring">
-        <span class="tag tag-blue">Door 2 · the counter</span>
-        <h3>Needs a person</h3>
-        <ul><li>Often older, with lower digital literacy; many still use a basic phone, for calls and SMS only</li><li>Trusts buying in person, at a store and from people they know</li><li>Slow to move online; needs a person to get started</li></ul>
-        <p class="ans"><span>Will they use the app alone?</span>Rarely. They need a person.</p>
-      </div>
-      <div class="persona">
-        <span class="tag">Door 1 · the app</span>
-        <h3>Goes it alone</h3>
-        <ul><li>Often younger, with higher digital literacy</li><li>Already shops on e-commerce apps like Shopee</li><li>Comfortable checking prices and ordering online</li></ul>
-        <p class="ans"><span>Will they use the app alone?</span>Yes, if it's worth opening.</p>
-      </div>
+    <div class="col z stack" style="margin-top:40px">
+      <h3>A price you show first is a price to beat</h3>
+      <p>Prices for farm supplies change every day, and farmers are very sensitive to them. Store owners told us how stores compete: when one shows its price first, a competitor sets theirs a little lower, just to win the sale.</p>
+      <p>Say one store sells NPK 15-15-15 fertiliser at Rp15,000 a kilo. Another store hears about it and offers the same buyer Rp14,950: Rp50 less, about a third of a US cent. It sounds like nothing, but a farmer buys hundreds or thousands of kilos at a time. On 1,000 kg, that's Rp50,000 off the bill, and the sale goes to the cheaper store, unless the first store gives the buyer something more than the product.</p>
+      <h3 style="margin-top:14px">Loyalty already ran through people</h3>
+      <p>And the stores that kept their customers did give more. Not the lowest price, but a sales rep they trusted on WhatsApp, and a shirt handed over the counter. Members also split two ways: younger farmers already shopped on apps like Shopee, while many older farmers used a basic phone for calls and SMS only. A supplier's loyalty app had already failed here, because most farmers didn't own a smartphone.</p>
     </div>
   </section>
 
-  <!-- The reframe -->
+  <!-- 3. The decision -->
   <section class="sec">
-    <span class="dotfade"></span>
-    <div class="col z stack">
-      <div class="stack" style="gap:16px"><span class="pillk">The reframe</span><h2>Serve everyone now, and move them to the app over time</h2></div>
-      <p>The app was still the right future. It reaches farmers no store can, works wherever there's signal, and lets the service grow without building more stores. But the brief would have served only the members who go it alone, and quietly left out the ones who need a person. <span class="tbc">which group bought more?</span></p>
-      <p>To win customers the farm stores already served, GokoMart needed what a farm store has, a person at the counter, plus what it doesn't, a rewards programme people can actually use. I brought the field findings together with what we heard from stakeholders, and our team gave the store crew a way to serve members at the counter, doing the digital part with them.</p>
-      <p>Our first idea was to give the crew accounts in RMS. After discussing it, we split the platform instead: RMS for head office, and a separate portal for store crew. Keeping the crew out of head office's tool was safer and made access control simple. It also gave them a tool built around their three jobs at the counter: sign a farmer up, add coins, claim a voucher.</p>
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The decision</span><h2>Lead with loyalty, and leave the price to a conversation</h2></div>
+      <p>The price finding put UX and the business on opposite sides. As the designer, I wanted the price on show: members who shop online expect it, and hiding it is friction. The business saw the company's health: on margins this thin, a public price starts a price war we couldn't win.</p>
+      <p>So I proposed a way through instead of a winner. Hide the price for now, and give members a different reason to use the app: loyalty, moved from a feature to the front door. And I negotiated a condition with the business team and C-level: once the programme reaches an agreed level of feature usage and member retention, we open the price. The level isn't public. PM, engineering, and business and marketing signed on to build toward it.</p>
+      <p>They accepted it for a reason they could believe in. With a real share of the market and members who stay, what the programme gives back outweighs the small gap a competitor can offer. Once our price is public, it becomes their baseline, and by then we can afford that.</p>
     </div>
-    <ol class="wide z surfaces" role="list" data-reveal>
+    <ol class="wide surfaces" role="list" data-reveal>
       <li class="surface" style="--i:0">
-        <div class="nm"><span class="tag">In the brief · goes it alone</span><b>Gokomodo App</b></div>
-        <div class="flow"><span>Sign up</span><i aria-hidden="true">→</i><span>Daily missions</span><i aria-hidden="true">→</i><span class="c">GokoKoins</span><i aria-hidden="true">→</i><span class="k">Voucher</span></div>
-        <p class="who"><span>Their own phone</span>Does it all themselves.</p>
+        <div class="nm"><span class="tag">June 2023 · the brief</span><b>Shop first</b></div>
+        <div class="flow"><span>Browse</span><i aria-hidden="true">→</i><span>See the price</span><i aria-hidden="true">→</i><span>Cart</span><i aria-hidden="true">→</i><span>Checkout</span></div>
+        <p class="who"><span>Loyalty</span>One feature among many.</p>
       </li>
       <li class="surface ring" style="--i:1">
-        <div class="nm"><span class="tag tag-blue">Added · needs a person</span><b>GokoMart Portal</b></div>
-        <div class="flow"><span>Clerk signs them up</span><i aria-hidden="true">→</i><span class="c">Clerk adds coins</span><i aria-hidden="true">→</i><span class="k">Clerk claims the voucher</span></div>
-        <p class="who"><span>Counter laptop</span>The clerk does the digital part with them.</p>
-      </li>
-      <li class="surface" style="--i:2">
-        <div class="nm"><span class="tag">In the brief · head office</span><b>RMS backoffice</b></div>
-        <div class="flow"><span>Set missions and vouchers</span><i aria-hidden="true">→</i><span>Run promos</span><i aria-hidden="true">→</i><span class="k">See every member, from both doors</span></div>
-        <p class="who"><span>Office web app</span>Runs one programme for both groups.</p>
+        <div class="nm"><span class="tag tag-blue">After the field · what we built</span><b>Loyalty first</b></div>
+        <div class="flow"><span>Missions</span><i aria-hidden="true">→</i><span class="c">GokoKoins</span><i aria-hidden="true">→</i><span class="k">Vouchers</span><i aria-hidden="true">·</i><span>Stock check</span><i aria-hidden="true">→</i><span class="k">Price in a chat</span></div>
+        <p class="who"><span>Shopping</span>No prices on show, until loyalty proves itself.</p>
       </li>
     </ol>
-    <p class="cap z"><b>Two products asked for, one added.</b> Both doors write to the same account, coins and vouchers.</p>
-    <div class="col z stack" style="margin-top:56px">
-      <p>I led design across all three products with a team of four designers: mostly planning the work and reviewing it, with hands-on design here and there. Before launch, three decisions made the two doors work as one service.</p>
+    <p class="cap"><b>From a shop with points to a programme with a shop.</b></p>
+    <div class="col stack" style="margin-top:56px">
+      <p>A designer on my team explored three versions of the catalogue: with the price, without it, and without it but with the total worked out in the cart. We shipped the one without the price, under the condition above. Each product shows only its stock at the member's GokoMart.</p>
     </div>
-  </section>
-
-  <!-- Decision 1 -->
-  <section class="sec">
-    <div class="col stack dec">
-      <span class="dnum" aria-hidden="true">1</span>
-      <div class="stack" style="gap:16px"><span class="pillk">Decision 1 of 3</span><h2>A farmer who never opens the app is still a full member</h2></div>
-      <p>The portal isn't a lesser version of the app. A clerk can sign a farmer up, add the coins they earned and claim their vouchers, so an older farmer gets the whole programme without touching a phone.</p>
-      <p>Every sign-up lands in the same customer list at head office, marked with the door it came through and the clerk who did it. An account made at the counter is already real: it holds the farmer's coins and vouchers. It shows as "not yet activated" until the farmer signs in to the app for the first time with the same phone number, and everything is already there. That's the path from door 2 to door 1.</p>
-    </div>
-    <div class="mid" style="margin-top:48px" data-reveal>
-      <Win title="RMS · Customers"><RmsCustomers /></Win>
-    </div>
-    <p class="cap"><b>Both doors, one list.</b> Head office sees which members joined in the app and which joined at the counter, and through which clerk. Counter sign-ups stay "Belum aktivasi" (not yet activated) until the farmer first signs in to the app, with their coins already there.</p>
-  </section>
-
-  <!-- Decision 2 -->
-  <section class="sec">
-    <span class="dotfade"></span>
-    <div class="col z stack dec">
-      <span class="dnum" aria-hidden="true">2</span>
-      <div class="stack" style="gap:16px"><span class="pillk">Decision 2 of 3</span><h2>Missions bring every member back to the store</h2></div>
-      <p>Most daily missions can only be finished in person: visit the nearest store for 1,000 GokoKoins, play a game in its entertainment area for 100, win one for 500. A younger farmer sees the mission in the app. An older farmer just turns up, and the clerk records it in the portal.</p>
-      <p>Either way, the coins land on the same account, and every loop ends with a visit to the store, where both groups can be served.</p>
-      <p>The July trip pointed the same way. Store owners told us the missions in our preview didn't fit their day, which most of them spend behind the counter from 7 to 4. A mission that happens at the store fits everyone's day.</p>
-    </div>
-    <div class="wide z" style="margin-top:48px" data-reveal>
-      <span class="dlabel blue"><i>P</i>The counter</span>
-      <Win title="GokoMart Portal · Add GokoKoins"><AddKoins /></Win>
-    </div>
-    <p class="cap z"><b>Try it.</b> Find the farmer by phone (82111292827), pick the mission they finished and add the coins. Only one mission can be picked; picking another moves the selection, as the sticky notes on the release frame say.</p>
-    <div class="wide z trio2" data-reveal>
+    <div class="wide pair" data-reveal>
       <div>
-        <span class="dlabel"><i>A</i>The app</span>
-        <Phone src={img('app-missions.webp')} alt="App missions page: 3 of 4 daily missions available, with check-in, visit GokoHub, play games and win games cards" width={360} height={1162} top={104} screen={560} auto />
+        <span class="dlabel"><i>1</i>With the price</span>
+        <Phone src={img('app-catalog-price-products.webp')} alt="Catalogue option with prices: each product shows its price, such as Rp 92,000 for a 50 kg sack of NPK fertiliser, above its stock and an Add button" width={360} height={828} top={96} bottom={62} screen={600} auto />
       </div>
       <div>
-        <span class="dlabel"><i>R</i>Head office</span>
-        <Win title="RMS · Mission detail" src={img('rms-mission.webp')} alt="Backoffice mission detail for Play games at GokoHub: 100 GokoKoins, completed through the store portal, repeats daily, once per day, within a 30-metre radius" width={1360} height={1412} />
+        <span class="dlabel blue"><i>✓</i>Without it · shipped</span>
+        <Phone src={img('app-catalog-noprice-products.webp')} alt="Catalogue option without prices: each product shows only its name and stock, such as Stok Tersedia (in stock) or Habis (sold out), and an Add button" width={360} height={779} top={96} bottom={62} screen={600} auto />
       </div>
     </div>
-    <p class="cap z"><b>One mission, three views.</b> The younger farmer sees "+100 for playing at GokoHub". For the older farmer, the clerk picks that mission after the game. Head office sets it to once a day, within 30 metres of the store.</p>
-  </section>
-
-  <!-- Decision 3 -->
-  <section class="sec">
-    <div class="col stack dec">
-      <span class="dnum" aria-hidden="true">3</span>
-      <div class="stack" style="gap:16px"><span class="pillk">Decision 3 of 3</span><h2>The clerk sees the proof before anything is claimed</h2></div>
-      <p>Farmers worried that the store wouldn't recognise a voucher from the app. For an older farmer already unsure about anything digital, one failed voucher at the register could end their trust in the whole programme.</p>
-      <p>So the portal's voucher claim shows the clerk, and the farmer across the counter, whose voucher it is, what it's for, when it expires and how much of today's quota is left, before anything is claimed. When something goes wrong, it says so in plain words. Stores share a voucher's daily quota, so another store can claim the last one while this clerk is still checking it. The portal catches that and offers another voucher instead of failing.</p>
-    </div>
-    <div class="mid" style="margin-top:48px" data-reveal>
-      <Win title="GokoMart Portal · Claim voucher"><ClaimVoucher /></Win>
-    </div>
-    <p class="cap"><b>Proof first, then the race for the last voucher.</b> The first claim shows the owner, the voucher, its expiry and today's quota before anything happens. The second shows the edge case from the frame's note: another store claims the last one first, and the portal says "Kuota Voucher Telah Habis" (quota has run out) and offers another voucher. Try code KOPSJUL2827AK.</p>
-    <div class="col" style="margin-top:40px" data-reveal>
-      <div class="callout"><b data-count-to="8.7" data-suffix="×">8.7×</b><span>Vouchers redeemed at the counter grew from 2,879 in 2024 to 24,982 in 2025.</span></div>
+    <p class="cap"><b>The same catalogue, with and without the price.</b> Without it, a competitor has nothing to undercut, and the member still sees what's in stock.</p>
+    <div class="col stack" style="margin-top:28px">
+      <h3>The cost we took</h3>
+      <p>Hiding the price is real friction, and it lands on the members who already shop online. We took it on purpose, to keep the business healthy, and kept it small: every product shows its stock, the cart writes the order for the member, and the total comes back in WhatsApp, the chat they already use.</p>
     </div>
   </section>
 
-  <!-- Launch day -->
+  <!-- 4. Building it for a store-first service -->
   <section class="sec">
     <span class="dotfade"></span>
     <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Building it</span><h2>The counter is a cashier, and more</h2></div>
+      <span class="when">July to October 2023</span>
+      <p>GokoMart is store-first: members buy at the counter, and the app adds value on top. But a loyalty-first app still couldn't reach the members without a smartphone, the ones who rarely use one, or the ones who find it hard. So the counter became their way into the programme. I proposed most of the decisions that follow, and took each to our PM, engineering, and the business and marketing team for approval.</p>
+      <p>The store crew got a portal built around three jobs: sign a member up, add the coins they earned, and claim their vouchers. A member who never opens the app is still a full member, and when they first sign in to the app with the same phone number, their coins are already there.</p>
+    </div>
+    <div class="wide z" style="margin-top:40px" data-reveal>
+      <Win title="GokoMart Portal · Home"><PortalHome /></Win>
+    </div>
+    <p class="cap z"><b>The store-crew portal.</b> Three jobs, one tap each. Press a job to log it.</p>
+
+    <div class="col z stack" style="margin-top:64px">
+      <h3>Missions bring members back to the store</h3>
+      <p>If loyalty is the reason to use the app, it also has to be the reason to come in. Most missions can only be finished in person: visit the store for 1,000 GokoKoins, play a game in its entertainment area for 100, win one for 500. A member with the app sees the mission there. Anyone else just turns up, and the clerk records it.</p>
+    </div>
+    <div class="wide z" style="margin-top:32px" data-reveal>
+      <Win title="GokoMart Portal · Add GokoKoins"><AddKoins /></Win>
+    </div>
+    <p class="cap z"><b>Try it.</b> Find the member by phone (82111292827), pick the mission they finished and add the coins.</p>
+
+    <div class="col z stack" style="margin-top:64px">
+      <h3>The clerk sees the proof before anything is claimed</h3>
+      <p>A voucher is the moment the programme pays off, and the moment it can fail. For a member already unsure about anything digital, one failed voucher at the register could end their trust in it. So the claim shows the clerk, and the member across the counter, whose voucher it is, what it's for, when it expires and how much of today's quota is left. If another store claims the last one first, the portal offers another voucher instead of failing.</p>
+    </div>
+    <div class="mid z" style="margin-top:32px" data-reveal>
+      <Win title="GokoMart Portal · Claim voucher"><ClaimVoucher /></Win>
+    </div>
+    <p class="cap z"><b>Proof first, then the race for the last voucher.</b> Try code KOPSJUL2827AK.</p>
+  </section>
+
+  <!-- 5. Launch day -->
+  <section class="sec">
+    <div class="col stack">
       <div class="stack" style="gap:16px"><span class="pillk">Launch day</span><h2>Then launch day broke our sign-up form</h2></div>
-      <p>The first release still asked too much at both doors: the full address, down to the village, in the app and in the portal. In October 2023 the first store, in Bodok, opened with a launch event, and the app went live with it. Around 100 people signed up on the spot, some by themselves and some with a clerk's help. That's where the long form broke. Older farmers didn't want to wait while a clerk typed their address, and the queue backed up behind them.</p>
+      <span class="when">October 2023 · GokoMart Bodok</span>
+      <p>The first store opened in Bodok with a launch event, and the app went live with it. Around 100 people signed up on the spot, in the app and at the counter. The form still asked for the full address, down to the village, and the queue backed up behind it. Our researcher spent four days at the store watching ten members use the app; seven of them signed up on the spot.</p>
     </div>
-    <div class="col z stack" style="margin-top:44px">
-      <span class="when">October 2023 · release day</span>
-      <h3>Four days watching members sign up</h3>
-      <p>Our researcher spent four days at the new store, again guided from Jakarta, watching ten members use the app: eight store owners and two farmers. Seven of them signed up on the spot.</p>
-    </div>
-    <div class="col z stats stats3" style="margin-top:28px" data-reveal>
-      <div class="stat"><b>4 of 7</b><span>stalled at the long address fields</span></div>
-      <div class="stat"><b>3 of 7</b><span>tripped on the password rules: too short, or no number in it</span></div>
-      <div class="stat"><b>3 of 7</b><span>forgot or mistyped their own phone number, and the OTP caught it</span></div>
-    </div>
-    <div class="col z stack" style="margin-top:28px">
-      <p>So we cut sign-up at both doors to a phone number and an OTP, the one step that was clearly helping. The rest we collected on later visits.</p>
-    </div>
-    <figure class="wide z launch-photos" data-reveal>
+    <figure class="wide launch-photos" data-reveal>
       <img src={img('launch-tablet.webp')} alt="At the launch, a woman taps through the sign-up form on a tablet at the Gokomodo welcome desk" width="900" height="1200" loading="lazy" decoding="async" />
       <img src={img('launch-hall.webp')} alt="The open-sided GokoMart Bodok hall on launch day: a team member in a black Gokomodo T-shirt helps a visitor sign up on his phone beside the tablet stand" width="900" height="1200" loading="lazy" decoding="async" />
       <img src={img('launch-phone.webp')} alt="Close-up at the tablet stand: a team member leans in to help a visitor through sign-up on his own phone" width="900" height="1200" loading="lazy" decoding="async" />
     </figure>
-    <p class="cap z"><b>Launch day at GokoMart Bodok, October 2023.</b> Members signed up on the desk tablet or on their own phones, with our team beside them.</p>
-    <div class="wide z before" data-reveal>
-      <div>
-        <span class="dlabel"><i>A</i>Before · app, July 2023</span>
-        <Phone src={img('app-signup-2023.webp')} alt="July 2023 app sign-up step: full name, street address, province, regency, district and village dropdowns, and an optional referral code" width={360} height={1070} top={56} bottom={77} screen={560} auto />
+    <p class="cap"><b>Launch day at GokoMart Bodok, October 2023.</b></p>
+    <div class="col launch-fix" data-reveal>
+      <div class="stats stats-col">
+        <div class="stat"><b>4 of 7</b><span>stalled at the long address fields</span></div>
+        <div class="stat"><b>3 of 7</b><span>tripped on the password rules</span></div>
+        <div class="stat"><b>3 of 7</b><span>mistyped their own phone number, and the OTP caught it</span></div>
       </div>
-      <div>
-        <span class="dlabel blue"><i>P</i>Before · portal, July 2023</span>
-        <Win title="GokoMart Portal · Add customer" src={img('portal-add-customer-2023.webp')} alt="July 2023 portal Add customer form with seven required fields: name, phone, address and four region dropdowns" width={873} height={571} />
-      </div>
-      <div>
-        <span class="dlabel blue"><i>✓</i>After · both doors</span>
-        <div class="cut" data-cut>
-          <p class="cut-h">Sign-up fields</p>
-          <ul class="cut-list" role="list">
-            {before.map((f, i) => <li class="cut-f gone" style={`--i:${i}`}><span>{f}</span></li>)}
-            <li class="cut-f keep"><span>Nomor handphone</span></li>
-            <li class="cut-f keep otp"><span>Kode OTP</span></li>
-          </ul>
-          <p class="cut-n"><b data-cut-n>8</b> fields <span data-cut-to>→ 2</span></p>
-          <p class="cut-note"><b>Phone number + OTP.</b> The rest on later visits.</p>
-          <span class="tbc">add the short sign-up screen</span>
-        </div>
+      <div class="cut" data-cut>
+        <p class="cut-h">Sign-up fields</p>
+        <ul class="cut-list" role="list">
+          {before.map((f, i) => <li class="cut-f gone" style={`--i:${i}`}><span>{f}</span></li>)}
+          <li class="cut-f keep"><span>Nomor handphone</span></li>
+          <li class="cut-f keep otp"><span>Kode OTP</span></li>
+        </ul>
+        <p class="cut-n"><b data-cut-n>8</b> fields <span data-cut-to>→ 2</span></p>
+        <p class="cut-note"><b>Phone number + OTP.</b> The rest on later visits.</p>
       </div>
     </div>
-    <p class="cap z"><b>The launch-day forms.</b> The full address at both doors, later cut to a phone number and an OTP.</p>
-    <div class="col z stack" style="margin-top:56px">
-      <h3>Signing up was only the start</h3>
-      <p>Seven of the ten members hadn't tried a mission yet, and fewer still had used a voucher. Everyone opened the app for one thing: to collect coins after buying. To find the rest, they needed a person to show them, and that pointed back to the store crew.</p>
-      <p>The counter also caught people we hadn't planned for. The app wasn't on iPhone yet, so iPhone owners signed up at the counter. So did friends who'd heard about it but weren't at the store that day.</p>
-    </div>
+    <p class="cap">So we cut sign-up at both doors to a phone number and an OTP, the one step that was clearly helping, and collected the rest on later visits.</p>
   </section>
 
-  <!-- Result -->
-  <section class="sec">
-    <div class="col stack">
-      <div class="stack" style="gap:16px"><span class="pillk">Result</span><h2>The door that wasn't in the brief brought in most members</h2></div>
-      <p>Today, about 60% of members came in through the store counter and 40% through the app. The members the original brief would have left out became the larger group. Meanwhile the app's share keeps growing: a year after launch, it was about 10%.</p>
-    </div>
-    <div class="col" style="margin-top:40px">
-      <div class="bars" role="img" aria-label="Share of members by sign-up door. A year after launch: about 90% counter, 10% app. Today: about 60% counter, 40% app." data-reveal>
-        <div class="brow"><span class="lb"><b>A year after launch</b>Members by door</span><div class="bar2"><span class="ctr" style="--w:90%">Counter ~90%</span><span class="app" style="--w:10%">~10%</span></div></div>
-        <div class="brow"><span class="lb"><b>Today</b>Members by door</span><div class="bar2"><span class="ctr" style="--w:60%">Counter ~60%</span><span class="app" style="--w:40%">App ~40%</span></div></div>
-        <div class="bkey" aria-hidden="true"><span><i class="k-ctr"></i>Signed up at the store counter</span><span><i class="k-app"></i>Signed up in the app</span></div>
-      </div>
-    </div>
-    <div class="col stats stats3" style="margin-top:20px" data-reveal>
-      <div class="stat"><b>60%</b><span>of members came in through the store counter</span></div>
-      <div class="stat"><b>4×</b><span>growth in the app's share of members since the first year</span></div>
-      <div class="stat"><b>86%</b><span>of transaction value in 2025 came from registered members</span></div>
-    </div>
-    <div class="col stack" style="margin-top:28px">
-      <p class="small">These numbers belong to the whole GokoMart network, not to any single screen. <span class="tbc">exact split and date</span> <span class="tbc">source to confirm</span></p>
-    </div>
-  </section>
-
-  <!-- What I learned -->
+  <!-- 6. WhatsApp-first -->
   <section class="sec">
     <span class="dotfade"></span>
     <div class="col z stack">
-      <div class="stack" style="gap:16px"><span class="pillk">What I learned</span><h2>Inclusive first, digital over time</h2></div>
-      <p>The brief described the service we wanted to end up with. The field showed who would be left out on the way there. Designing for the members who weren't ready for the app, instead of waiting for them to catch up, is what let the app-first future start on day one.</p>
-      <p class="quote">For members who need a person, the clerk is the interface.</p>
-      <p>It also changed who I count as a user. The store crew became users with their own flows, errors and edge cases.</p>
+      <div class="stack" style="gap:16px"><span class="pillk">WhatsApp-first</span><h2>A way to order for members who'd rather not use an app</h2></div>
+      <span class="when">December 2024</span>
+      <p>WhatsApp was where members already were, and for some of them an app was one step too many. I didn't want the app to become the friction, so I proposed a WhatsApp-first way to order, next to it, on GokoMart's official WhatsApp. The app stays one of the ways in: the one with coins, missions and vouchers on top.</p>
+      <p>A member says hello, picks Belanja (shop), shares their location to find the nearest GokoMart and opens its catalogue from a link. Products show their stock and a "Tanya Harga" (ask the price) button. Back in the chat, an automated message confirms the order and the total, then delivery, payment and tracking.</p>
+    </div>
+    <div class="wide z wa-pair" data-reveal>
+      <div>
+        <span class="dlabel"><i>W</i>The order, in the chat</span>
+        <WaChat />
+      </div>
+      <div>
+        <span class="dlabel"><i>C</i>The catalogue it links to</span>
+        <Phone src={img('wa-catalog.webp')} alt="GokoMart Bodok's catalogue, opened from the chat: categories, then products that show Tanya Harga (ask the price) and Stok Tersedia (in stock) instead of a price, each with an Add button" width={360} height={1597} top={44} screen={600} auto />
+      </div>
+    </div>
+    <p class="cap z"><b>Hello to delivery, without opening the app.</b> The menu, the nearest store, the order and its total, delivery, payment by virtual account, and tracking by sending "LACAK" and the order number. The price only appears in the member's own order.</p>
+    <div class="col z stack" style="margin-top:28px">
+      <p>The same year, the catalogue learned to show a price when the price is the point, on a discount or a flash sale. Everything else keeps "Tanya Harga" until the condition is met.</p>
+    </div>
+  </section>
+
+  <!-- 7. Result: three chapters on one baseline (members at each year end) -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Result</span><h2>Loyalty became the reason to come back</h2></div>
+      <p>The launch showed the pieces worked. In 2024, it took off. In 2025, it kept going, which is how we knew it wasn't launch excitement: members kept joining and kept coming back. And the loyalty value the business wanted to see before opening the price showed up: in 2024, members who redeemed a voucher spent 8× more and came 4.5× as often. The price isn't open yet. The condition still stands, and it's the goal the team keeps building toward.</p>
+    </div>
+    <div class="wide years" data-reveal>
+      <p class="years-k">Members at the end of each period</p>
+      <ol class="years-row" role="list">
+        <li class="yr" style="--h:0.0095">
+          <div class="yr-plot"><span class="yr-v">496</span><span class="yr-bar" tabindex="0" aria-label="496 members at the end of 2023" data-tip="End of 2023: 496 members"></span></div>
+          <span class="when">October to December 2023</span>
+          <h3>It started</h3>
+          <ul class="yr-facts" role="list">
+            <li><b>441</b> members by 5 December, two months in; a third signed up at the counter</li>
+            <li><b>141</b> vouchers redeemed for rewards at the store</li>
+          </ul>
+        </li>
+        <li class="yr" style="--h:0.2520">
+          <div class="yr-plot"><span class="yr-v">13,166</span><span class="yr-bar" tabindex="0" aria-label="13,166 members at the end of 2024" data-tip="End of 2024: 13,166 members"></span></div>
+          <span class="when">2024</span>
+          <h3>It took off</h3>
+          <ul class="yr-facts" role="list">
+            <li><b>26×</b> members, from 496</li>
+            <li><b>~10×</b> monthly active users, 218 to 2,100</li>
+            <li><b>64.5%</b> of sign-ups at the store counter</li>
+          </ul>
+        </li>
+        <li class="yr" style="--h:1">
+          <div class="yr-plot"><span class="yr-v">52,251</span><span class="yr-bar" tabindex="0" aria-label="52,251 members at the end of 2025" data-tip="End of 2025: 52,251 members"></span></div>
+          <span class="when">2025</span>
+          <h3>It kept going</h3>
+          <ul class="yr-facts" role="list">
+            <li><b>~4×</b> members, from 13,166</li>
+            <li><b>+71%</b> monthly active users, 2,100 to 3,600</li>
+            <li><b>8.7×</b> voucher use, 2,879 to 24,982</li>
+          </ul>
+        </li>
+      </ol>
+      <table class="sr-only"><caption>Members at the end of each period</caption><tr><th>End of 2023</th><td>496</td></tr><tr><th>End of 2024</th><td>13,166</td></tr><tr><th>End of 2025</th><td>52,251</td></tr></table>
+    </div>
+    <div class="col stats stats3" style="margin-top:28px" data-reveal>
+      <div class="stat"><b>86%</b><span>of 2024 revenue came from loyalty members</span></div>
+      <div class="stat"><b>75.8%</b><span>of 2025 orders came from members, at about Rp1.8 million a basket</span></div>
+      <div class="stat"><b>537</b><span>online orders in 2025, through the app, WhatsApp and social-media ads, worth about Rp2.25 billion</span></div>
+    </div>
+    <div class="col stack" style="margin-top:24px">
+      <p class="small">These numbers belong to the whole GokoMart network, not to any single screen, from Gokomodo's performance reports for 2023, 2024 and 2025.</p>
+    </div>
+  </section>
+
+  <!-- 8. What I learned -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">What I learned</span><h2>Compete where you can't be undercut overnight</h2></div>
+      <p>The brief treated GokoMart like any online shop. The field showed why that would lose: in a market this price-sensitive, a price on a screen is an invitation to beat it. What a competitor can't copy by tomorrow is a member's coins, the missions that bring them in, and a clerk and a sales rep they trust.</p>
+      <p class="quote">When UX and the business disagree, the answer doesn't have to be a winner.</p>
+      <p>I wanted the price on show; the business needed it hidden. Agreeing on the condition that would open it turned a no into a not yet, and gave the whole team one goal to build toward. And the app didn't have to be the only door: with the counter and WhatsApp beside it, the app had to earn its place with coins and vouchers, instead of standing in the way.</p>
       <h3 style="margin-top:18px">What I'd do differently</h3>
-      <p>I'd move closer to the farmers. The stores are in Kalimantan, I was in Jakarta, and our research came in trips. If I could change one thing, I'd spend the last one to three months before launch near the stores, testing every step with farmers and hearing their feedback day by day. That's how we would have caught the long sign-up form before launch day, not during it.</p>
-      <p>There was no budget for that then. Next time, I'd make that case early, with this launch day as the reason. <span class="tbc">keep this line?</span></p>
-      <p class="fine">RMS is Gokomodo's Retail Management System. GokoMart stores were called GokoHub in the 2023 designs, so some screens use that name. Screens are coded from, or taken from, Gokomodo's Figma release files, 2023; names, phone numbers and amounts in them are design mock data.</p>
+      <p>I'd move closer to the farmers. The stores are in Kalimantan, I was in Jakarta, and our research came in trips. I'd spend the last months before launch near the stores, testing every step with members day by day. That's how we would have caught the long sign-up form before launch day, not during it.</p>
+      <p class="fine">RMS is Gokomodo's Retail Management System. GokoMart stores were called GokoHub in the 2023 designs, so some screens use that name. Screens are coded from, or taken from, Gokomodo's Figma release files, 2023–2024; names, phone numbers and amounts in them are design mock data.</p>
     </div>
   </section>
 </CaseShell>
@@ -440,4 +444,48 @@ const before = ['Nama lengkap', 'Alamat lengkap', 'Provinsi', 'Kabupaten/Kota', 
     .stats3 { grid-template-columns: minmax(0, 1fr); }
     .callout { flex-direction: column; align-items: flex-start; gap: 12px; }
   }
+  /* Hero: the story in three phones (loyalty home, no-price catalogue, the total in a chat) */
+  .hero-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: 24px 40px; margin-top: 64px; }
+  .hero-trio > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  @media (max-width: 1000px) { .hero-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; } }
+  @media (max-width: 640px) { .hero-trio { grid-template-columns: minmax(0, 300px); } }
+  /* Two phones side by side (the pricing options, cart and WhatsApp) */
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 24px 64px; margin-top: 40px; }
+  .pair > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  @media (max-width: 700px) { .pair { grid-template-columns: minmax(0, 300px); } }
+  /* The WhatsApp order, four steps in a row */
+  .quad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin-top: 40px; padding: 0; list-style: none; }
+  .quad > li { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .quad .dlabel { align-self: flex-start; }
+  @media (max-width: 960px) { .quad { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; } }
+  @media (max-width: 620px) { .quad { grid-template-columns: minmax(0, 300px); } }
+  /* Results: three chapters, each with its members bar on one shared baseline (--h = share of the tallest) */
+  .years { margin-top: 40px; padding: 26px 26px 24px; border-radius: 16px; background: #fff; box-shadow: var(--hair); }
+  .years-k { margin: 0 0 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .years-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .yr { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .yr-plot { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; height: 190px; border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+  .yr-v { font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+  .yr-bar { position: relative; display: block; width: 56px; height: max(4px, calc(150px * var(--h))); border-radius: 4px 4px 0 0; background: var(--blue); transform-origin: bottom; outline: none; }
+  .yr-bar:hover, .yr-bar:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--blue); }
+  .yr-bar::after { content: attr(data-tip); position: absolute; left: 66px; bottom: 0; padding: 5px 9px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 12px; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; pointer-events: none; }
+  .yr-bar:hover::after, .yr-bar:focus-visible::after { opacity: 1; transform: none; }
+  :global(.js) .years[data-reveal]:not(.is-in) .yr-bar { transform: scaleY(0); }
+  .years[data-reveal] .yr-bar { transition: transform .9s var(--ease), box-shadow .15s; }
+  .years[data-reveal] .yr:nth-child(2) .yr-bar { transition-delay: .15s; }
+  .years[data-reveal] .yr:nth-child(3) .yr-bar { transition-delay: .3s; }
+  .yr h3 { font-size: 19px; }
+  .yr-facts { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; color: var(--body); }
+  .yr-facts b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) { .years-row { grid-template-columns: minmax(0, 1fr); gap: 32px; } .yr-plot { height: 170px; } }
+  @media (prefers-reduced-motion: reduce) { .yr-bar { transition: none !important; transform: none !important; } }
+  /* v2 layout: the WhatsApp chat beside its catalogue; launch-day stats beside the field cut; 2x2 results */
+  .wa-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 24px 64px; margin-top: 40px; }
+  .wa-pair > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .launch-fix { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px; align-items: start; margin-top: 40px; }
+  .stats-col { display: flex; flex-direction: column; gap: 12px; }
+  .stats-col .stat b { font-size: 34px; }
+  .stats-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 700px) { .wa-pair, .launch-fix { grid-template-columns: minmax(0, 300px); justify-content: center; } }
+  @media (max-width: 520px) { .stats-2x2 { grid-template-columns: minmax(0, 1fr); } }
 </style>

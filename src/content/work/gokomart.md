@@ -1,7 +1,7 @@
 ---
 # Card for the home page and the house. The case study itself is src/pages/work/gokomart.astro.
-title: Two doors to one farm store
-summary: I led design of GokoMart's farmer app, store-crew portal and backoffice, so farmers in Kalimantan and Sumatra could join with or without a smartphone.
+title: A farm store app that leads with loyalty, not price
+summary: I led design of GokoMart's member app, store-crew portal and WhatsApp ordering, and turned a price-first brief into a loyalty-first app for farmers in Kalimantan and Sumatra.
 company: Gokomodo
 role: Design lead
 year: 2023–2025
