@@ -4,7 +4,7 @@ title: One gm link for your whole Web3 self
 summary: I designed gm.xyz, a link-in-bio for Web3 where one link holds your socials and projects, and takes tips in SOL or USDC.
 company: gm.xyz
 role: Product designer, freelance
-year: '[Year]'
+year: '2024'
 order: 3
 cover: mast
 bespoke: true
