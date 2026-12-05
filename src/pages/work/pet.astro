@@ -1,0 +1,133 @@
+---
+/**
+ * Showcase: Cozy Pet Life, a game I'm making with a friend (2026). Not a case study: just the game.
+ * Clips were recorded in the Unity Editor (Dec 2026 build) on a throwaway save with test coins and level;
+ * the white dot is where a finger would be. Source recordings: design/assets/pet-showcase/.
+ */
+import CaseShell from '../../layouts/CaseShell.astro';
+
+const vid = (f: string) => `/media/work/pet/${f}.mp4`;
+const poster = (f: string) => `/images/work/pet/${f}-poster.webp`;
+
+const shops = [
+  { clip: '03-bakery', name: "Bun's Bakery", line: 'Buy a cake and feed your pet right there at the counter.', alt: "Recording: buying a strawberry cake at Bun's Bakery, then feeding it to the pet from the food panel." },
+  { clip: '04-boutique', name: "Madame Purl's Boutique", line: 'Tap a mannequin, then try it on at the mirror before you buy. Outfits stack.', alt: 'Recording: trying denim overalls and then a red beret on the pet at the boutique mirror, turning the mirror to look.' },
+  { clip: '05-fishing', name: "Captain Shelly's Lake", line: 'Cast, tap when the float dips, then hold and let go to keep the line in the green.', alt: 'Recording: the fishing minigame, from the cast through the bite and reeling to the catch.' },
+  { clip: '06-gift', name: "Wren's Post Office", line: 'A little gift every day you drop by, and a big one on day seven.', alt: "Recording: claiming today's gift from the post office's gift calendar." },
+];
+---
+<CaseShell
+  title="Cozy Pet Life"
+  description="Cozy Pet Life, a cozy pet game for phones I'm making with a friend: look after a pet you name yourself, lay out and decorate your house, and spend the afternoon in a small town."
+  crumb="Pet game"
+  next={{ href: '/work/prototype-hub', title: 'Prototype Hub', line: 'Lab · one place where my product team finds, tours and discusses every AI-built prototype.' }}
+>
+  <!-- Hero -->
+  <section class="sec hero">
+    <span class="dotfade"></span>
+    <div class="col z stack" style="gap:26px">
+      <a class="back" href="/work">← All work</a>
+      <span class="kick">Side project · a game I'm making · 2026</span>
+      <h1>Cozy Pet Life</h1>
+      <p class="lede">A cozy game for phones. You look after a pet you name yourself, lay out and decorate your own house, and walk down to a small town with shops, a lake and a post office.</p>
+    </div>
+    <div class="wide z hero-stage" data-reveal>
+      <div class="land"><video src={vid('01-decorate')} poster={poster('01-decorate')} width="1280" height="576" muted loop playsinline preload="metadata" data-autoplay aria-label="Recording: walking the pet across a furnished living room, dragging a spare armchair out of the furniture tray, turning it and placing it, then turning the room."></video></div>
+    </div>
+    <p class="cap z"><b>Decorating the living room.</b> Drag a piece out of the tray, turn it, set it down, then turn the room to see it from another side.</p>
+  </section>
+
+  <!-- The house -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The house</span><h2>Grow the house one cell at a time</h2></div>
+      <p>The house sits on a lot of square cells. Unlock one and it becomes a small room; join neighbours to make bigger ones, and the furniture comes along.</p>
+    </div>
+    <div class="wide" style="margin-top:48px" data-reveal>
+      <div class="land"><video src={vid('07-house')} poster={poster('07-house')} width="1280" height="576" muted loop playsinline preload="none" data-autoplay aria-label="Recording: the house view of the lot, unlocking two lawn cells and joining them into one room."></video></div>
+    </div>
+  </section>
+
+  <!-- The town -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The town</span><h2>A small town down the road</h2></div>
+      <p>Tap TOWN and you're on the plaza. Drag to look around, read Mayor Pip's notice board, or walk into any shop. Each one is a little room with its keeper behind the counter.</p>
+    </div>
+    <div class="wide z" style="margin-top:48px" data-reveal>
+      <div class="land"><video src={vid('02-town')} poster={poster('02-town')} width="1280" height="576" muted loop playsinline preload="none" data-autoplay aria-label="Recording: going to town, looking around the plaza, reading the notice board, then walking into Mr. Oak's Furniture and opening his catalogue."></video></div>
+    </div>
+    <p class="cap z"><b>The plaza and Mr. Oak's Furniture.</b> Mr. Oak sells this week's furniture, Fern sells seeds and plants, and Rummage buys back what you don't need.</p>
+  </section>
+
+  <!-- The shops -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The shops</span><h2>Every shop does something</h2></div>
+    </div>
+    <div class="wide shops" data-reveal>
+      {shops.map((s) => (
+        <figure class="stack" style="gap:14px">
+          <div class="land"><video src={vid(s.clip)} poster={poster(s.clip)} width="1280" height="576" muted loop playsinline preload="none" data-autoplay aria-label={s.alt}></video></div>
+          <figcaption class="cap"><b>{s.name}.</b> {s.line}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- Friends -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Friends</span><h2>Drop by a friend's house</h2></div>
+      <p>Visit a friend, walk in, and say hi to their pet: wave, give them a hug, then look around the rest of the house.</p>
+    </div>
+    <div class="wide z" style="margin-top:48px" data-reveal>
+      <div class="land"><video src={vid('10-visit')} poster={poster('10-visit')} width="1280" height="576" muted loop playsinline preload="none" data-autoplay aria-label="Recording: visiting Lena's house, going inside, waving at and hugging her pet Pip in the living room, then looking into the kitchen."></video></div>
+    </div>
+  </section>
+
+  <!-- Credits -->
+  <section class="sec">
+    <div class="col stack">
+      <dl class="meta">
+        <div><dt>Made by</dt><dd>Me, on game design and art direction, and a friend on the backend</dd></div>
+        <div><dt>Built with</dt><dd>Unity 6, with Claude and Codex writing the code</dd></div>
+        <div><dt>Platform</dt><dd>Android phones, held sideways</dd></div>
+        <div><dt>Status</dt><dd>Playable prototype, in internal testing</dd></div>
+      </dl>
+      <p class="fine">Recorded in the Unity Editor on a test save, December 2026, so coins and level are test values. The pet in these clips is a bunny named Mochi, and more kinds of pet are coming. The white dot shows where a finger would be.</p>
+    </div>
+  </section>
+</CaseShell>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Clips play only while on screen (and never under reduced motion; the poster stays).
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+    if (reduce) { v.controls = true; return; }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); }
+      else v.pause();
+    }, { threshold: .35 }).observe(v);
+  });
+</script>
+
+<style>
+  .hero-stage { margin-top: 64px; }
+
+  /* A landscape phone: the game runs at 20:9. */
+  .land { padding: 10px; border-radius: 34px; background: #0b0b0c; box-shadow: inset 0 0 0 1.5px #2b2b2f, 0 0 0 1px rgba(0, 0, 0, .5), 0 30px 60px rgba(0, 0, 0, .2), 0 8px 18px rgba(0, 0, 0, .12); }
+  .land video { display: block; width: 100%; height: auto; aspect-ratio: 20 / 9; border-radius: 25px; background: #4a3f38; }
+  @media (max-width: 600px) { .land { padding: 6px; border-radius: 20px; } .land video { border-radius: 15px; } }
+
+  .shops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; margin-top: 48px; }
+  .shops figure { margin: 0; }
+  .shops .land { padding: 7px; border-radius: 24px; }
+  .shops .land video { border-radius: 18px; }
+  @media (max-width: 760px) { .shops { grid-template-columns: minmax(0, 1fr); } }
+
+  .fine { margin-top: 8px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+</style>
