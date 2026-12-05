@@ -1,0 +1,62 @@
+/*
+  Project thumbnails, "device stage". Markup: src/data/thumbStages.ts.
+  .ts-wrap fills its box and paints the brand colour; .ts-stage is the 16:10 composition, centred and
+  as large as fits. Children are sized in cqw of .ts-stage. Every loop is 10s (or two 5s halves) on the
+  same easing; --d offsets each project so a grid never moves in step.
+*/
+.ts-wrap { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; container-type: size; }
+.ts-stage { position: relative; width: min(100cqw, 160cqh); aspect-ratio: 16 / 10; container-type: inline-size; }
+.ts-stage img { max-width: none; }
+
+.ts-stage .tsg-cx, .ts-stage .tsg-cy, .ts-stage .tsg-tap, .ts-stage .tsg-phone, .ts-stage .tsn-pan, .ts-stage .tsn-card, .ts-stage .tsn-coin,
+.ts-stage .tsm-l, .ts-stage .tsm-r, .ts-stage .tsm-c, .ts-stage .tsm-scroll, .ts-stage .tsp-cur, .ts-stage .tsp-scroll, .ts-stage .tsq-phone, .ts-stage .tsq-room {
+  animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.45, 0, .25, 1); animation-delay: var(--d, 0s);
+}
+
+/* GokoMart: tap at the portal, a coin hops into the app, the phone bumps as it lands (twice per loop) */
+.ts-stage .tsg-cx { animation-name: tsg-cx; animation-duration: 5s; animation-timing-function: linear; }
+.ts-stage .tsg-cy { animation-name: tsg-cy; animation-duration: 5s; animation-timing-function: linear; }
+.ts-stage .tsg-tap { animation-name: tsg-tap; animation-duration: 5s; animation-timing-function: ease-out; }
+.ts-stage .tsg-phone { animation-name: tsg-phone; animation-duration: 5s; }
+@keyframes tsg-cx { 0%, 14% { transform: translateX(0); opacity: 0; } 18% { opacity: 1; } 58% { transform: translateX(29cqw); opacity: 1; } 64%, 100% { transform: translateX(29cqw); opacity: 0; } }
+@keyframes tsg-cy {
+  0%, 14% { transform: translateY(0) scale(.8); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  36% { transform: translateY(-12cqw) scale(1.15); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+  58%, 100% { transform: translateY(6cqw) scale(.9); }
+}
+@keyframes tsg-tap { 0%, 10% { transform: translate(-50%, -50%) scale(.3); opacity: 0; } 14% { opacity: .95; } 34%, 100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } }
+@keyframes tsg-phone { 0%, 56% { transform: none; } 61% { transform: translateY(-1.4cqw) scale(1.03); } 70%, 100% { transform: none; } }
+
+/* NusaFinance: the web app drifts, the on-ramp card floats, the Rp-to-coin swap turns */
+.ts-stage .tsn-pan { animation-name: tsn-pan; }
+.ts-stage .tsn-card { animation-name: tsn-card; }
+.ts-stage .tsn-coin { animation-name: tsn-coin; animation-duration: 5s; }
+@keyframes tsn-pan { 0%, 100% { transform: scale(1.1) translate(2%, 2%); } 50% { transform: scale(1.1) translate(-4%, -3%); } }
+@keyframes tsn-card { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2cqw); } }
+@keyframes tsn-coin { 0%, 30% { transform: rotate(0) scale(1); } 50% { transform: rotate(200deg) scale(1.12); } 70%, 100% { transform: rotate(360deg) scale(1); } }
+
+/* gm.xyz: the fan opens and closes; the profile scrolls */
+.ts-stage .tsm-l { animation-name: tsm-l; }
+.ts-stage .tsm-r { animation-name: tsm-r; }
+.ts-stage .tsm-c { animation-name: tsm-c; }
+.ts-stage .tsm-scroll { animation-name: tsm-scroll; }
+@keyframes tsm-l { 0%, 100% { transform: translateX(-15cqw) rotate(-9deg); } 50% { transform: translateX(-20cqw) rotate(-14deg); } }
+@keyframes tsm-r { 0%, 100% { transform: translateX(15cqw) rotate(9deg); } 50% { transform: translateX(20cqw) rotate(14deg); } }
+@keyframes tsm-c { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6cqw); } }
+@keyframes tsm-scroll { 0%, 10% { object-position: 50% 0%; } 45%, 60% { object-position: 50% 62%; } 95%, 100% { object-position: 50% 0%; } }
+
+/* Prototype Hub: a live cursor walks the prototype; the comment thread scrolls */
+.ts-stage .tsp-cur { animation-name: tsp-cur; }
+.ts-stage .tsp-scroll { animation-name: tsp-scroll; }
+@keyframes tsp-cur { 0%, 100% { transform: translate(30cqw, 24cqw); } 22% { transform: translate(12cqw, 14cqw); } 45% { transform: translate(22cqw, 34cqw); } 70% { transform: translate(44cqw, 18cqw); } }
+@keyframes tsp-scroll { 0%, 12% { object-position: 50% 0%; } 48%, 62% { object-position: 50% 70%; } 96%, 100% { object-position: 50% 0%; } }
+
+/* Pet game: the phone sways as it's played; the room drifts */
+.ts-stage .tsq-phone { animation-name: tsq-phone; }
+.ts-stage .tsq-room { animation-name: tsq-room; }
+@keyframes tsq-phone { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(1.5deg) translateY(-1.2cqw); } }
+@keyframes tsq-room { 0%, 100% { transform: scale(1.12) translateX(3%); } 50% { transform: scale(1.12) translateX(-3%); } }
+
+/* Paused while off screen (set by the page), and still for reduced motion: the resting pose shows everything. */
+.ts-wrap.is-off .ts-stage * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ts-stage * { animation: none !important; } }

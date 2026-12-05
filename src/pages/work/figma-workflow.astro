@@ -1,0 +1,348 @@
+---
+/**
+ * Case study: Figma workflow restructure (Gokomodo product design team). A secondary case study,
+ * reached from the work list, not featured on the home page.
+ * Sources: the "PD Workflow Restructure – Planning" FigJam board, the R9 2023 and R7 2024 release
+ * files, the M03 Shopping & Cart master file, and file-browser screenshots of the three projects.
+ * Diagrams are coded from the FigJam board. [Gold chips] are for the owner to confirm before publishing.
+ */
+import CaseShell from '../../layouts/CaseShell.astro';
+import Win from '../../components/case2/Win.astro';
+
+const img = (f: string) => `/images/work/workflow/${f}`;
+
+// The hunt: where pieces of one page end up when files are organised by sprint (illustration).
+const releases = [
+  { name: 'MVP R9', when: 'Oct – Dec 2023', cells: [['Mission detail', 'header'], null, ['Mission detail', 'reward sheet']] },
+  { name: 'Releases in between', when: '2024', cells: [null, ['Mission detail', 'empty state'], null] },
+  { name: 'R7 2024', when: 'Oct – Nov 2024', cells: [null, null, ['Mission detail', 'new banner']] },
+];
+
+// The master-file structure, redrawn from the "Master File Structure" FigJam board.
+// Items are the ones drawn on the board; `sel` is the highlighted path, `part` the piece of the frame name it gives.
+const tree = [
+  { level: 'Team', kind: 'Figma team', items: ['Product Design Gokomodo'], sel: 0 },
+  { level: 'Platform', kind: 'Figma project', items: ['Gokomodo Apps', 'Gokomodo Apps RMS', 'SPG Portal'], sel: 0 },
+  { level: 'Module', kind: 'Figma file', part: 'M01', tone: 'mod', items: ['M01 · Login & Registration', 'M02 · Home', 'M03 · Belanja', 'M04 · Media', 'M05 · Profil'], sel: 0 },
+  { level: 'Scenario', kind: 'Page', part: '.01', tone: 'pg', items: ['S01 · Registration', 'S02 · Login'], sel: 0 },
+  { level: 'Section', kind: 'Page cluster', items: ['E100 · Isi Alamat', 'E200 · Tanpa Alamat'], sel: 0 },
+  { level: 'Screen + variant', kind: 'Frame', part: ' – 100 v3', tone: 'pg', items: ['100', '100 v2', '100 v3', '101', '102', '102 v2', '102 v3', '102 v4', '102 v5', '103'], sel: 2 },
+];
+const named = tree.filter((c) => c.part);
+
+// The routine between release files and master files, from the FigJam board.
+const steps = [
+  { from: 3, to: 1, label: 'Pull', note: 'Copy the flow the ticket touches into the WIP page' },
+  { from: 1, to: 1, label: 'Design', note: 'Iterate, then peer review' },
+  { from: 1, to: 2, label: 'Commit for review', note: 'Move the section to the sprint page' },
+  { from: 2, to: 2, label: 'Review', note: 'PM review, then ready for dev', gate: true },
+  { from: 2, to: 3, label: 'Push', note: 'Update the page, components and flow; resolve conflicts and merge' },
+];
+---
+<CaseShell
+  title="Filed by feature, not by sprint"
+  description="Case study: how I restructured the Gokomodo product design team's Figma, from release files organised by sprint to master files organised by feature, so anyone can find the latest version of a screen. On Figma's Pro plan."
+  crumb="Figma workflow"
+  next={{ href: '/work/gokomart', title: 'GokoMart, 0 to 1', line: 'Studio · a farm store app that leads with loyalty, not price: the app, the store counter and WhatsApp.' }}
+>
+  <!-- Hero -->
+  <section class="sec hero">
+    <span class="dotfade"></span>
+    <div class="col z stack" style="gap:26px">
+      <a class="back" href="/#work">← All work</a>
+      <span class="kick">Case study · Figma workflow · Gokomodo</span>
+      <h1>Filed by feature, not by sprint</h1>
+      <p class="lede">Our Figma was organised by when we designed things: one file per release, one page per sprint, and each page held only the screens that changed. To find the latest version of a screen, you dug through all of them. I reorganised it by what the screens are, with one master file per feature where the latest version always lives. Finding a flow that's in a master file now takes under 30 seconds, not 10 to 30 minutes.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Proposed and led it: the structure, the naming and the routine</dd></div>
+        <div><dt>Team</dt><dd>4–7 designers, a rotating group of individual contributors</dd></div>
+        <div><dt>Time</dt><dd>Planned late 2024, approved early 2025; backfilling still ongoing</dd></div>
+        <div><dt>Scope</dt><dd>3 products, all on Figma's Pro plan</dd></div>
+      </dl>
+    </div>
+    <div class="wide z ba" data-reveal>
+      <div class="ba-side">
+        <span class="dlabel"><i>1</i>Before · a sprint page</span>
+        <Win title="Gokomodo Apps MVP – For Dev R9 · Design Sprint 3" src={img('release-sprint.webp')} alt="Zoomed-out Figma page for Design Sprint 3 of release R9, 27 Nov to 8 Dec 2023: several green sections full of small phone screens, sticky notes and loose frames, with no labels readable at this size" width={2200} height={829} eager />
+      </div>
+      <div class="ba-side">
+        <span class="dlabel blue"><i>2</i>After · a shelf of features</span>
+        <Win title="Figma · Gokomodo Apps" src={img('browser-apps.webp')} alt="The Gokomodo Apps project in Figma's file browser: master files with matching covers for Profile, Registration and Login, Homepage, Mission, Voucher, Shopping and Media, plus one dark Release 1 2025 design file" width={1622} height={594} eager />
+      </div>
+    </div>
+    <p class="cap z"><b>Same app, two ways to file it.</b> Before, the mission page lived wherever a sprint had touched it. After, it has one file, M05 Mission Page, next to every other feature. The release file stays, as the dark card on the right: it's where new work happens.</p>
+  </section>
+
+  <!-- The hunt -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The problem</span><h2>Every new task started with a hunt</h2></div>
+      <p>A designer takes a task from Jira, usually one to five user flows. Say it's an update to the mission detail page. Before drawing anything, they need the version that developers last built.</p>
+      <p>Our files couldn't tell them. Each release had its own file covering three sprints: a work-in-progress page, then one page per sprint where finished sections went for PM review and handoff. A section only held the screens that changed, never the whole flow. Jira didn't help either: tickets weren't named after screens.</p>
+      <p>So the hunt went file by file, sprint page by sprint page, piecing the page together from fragments and hoping the newest one was the last one found. A simple user flow took 10 to 20 minutes to track down. One that had to be stitched together from several past tasks took more than 30, much of it spent waiting for each heavy page to load.</p>
+    </div>
+    <div class="mid hunt" role="img" aria-label="Illustration: three release files, each with three sprint pages. Pieces of the mission detail page sit in four different sprint pages across the three files, and none of them holds the whole page." data-reveal>
+      {releases.map((r, ri) => (
+        <div class="rel" style={`--i:${ri}`}>
+          <div class="rel-h"><b>{r.name}</b><span>{r.when}</span></div>
+          {r.cells.map((c, si) => (
+            <div class:list={['spr', { hit: c }]}>
+              <span class="spr-n">Sprint {si + 1}</span>
+              {c && <span class="frag"><b>{c[0]}</b>{c[1]}</span>}
+            </div>
+          ))}
+        </div>
+      ))}
+      <div class="hunt-q"><b>Which of these is live?</b><span>Four fragments, three files, no single page.</span></div>
+    </div>
+    <p class="cap"><b>Where one page ended up.</b> An illustration of the pattern, not a real audit: each sprint holds a piece of the mission detail page, and nothing says which piece is current.</p>
+    <div class="col stack" style="margin-top:44px">
+      <p>It cost us time on every task, and, in plain words, our sanity. And it got worse with each release, because every new file added more places to look.</p>
+    </div>
+  </section>
+
+  <!-- Constraint -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The constraint</span><h2>No enterprise features to lean on</h2></div>
+      <p>Bigger teams solve this with Figma's higher plans. We were a small team on the Pro plan, so the fix had to come from how we organised files and how we worked, not from tools we couldn't buy. Branching, Figma's built-in way to work on a copy and merge it back, only comes with higher plans such as Organization and Enterprise, so it wasn't available to us.</p>
+      <p>In late 2024 I mapped how we worked on a FigJam board, then designed the new structure and routine there before moving a single file. The board's own diagrams appear with each decision below. Our design manager approved the plan in early 2025.</p>
+    </div>
+  </section>
+
+  <!-- Decision 1 -->
+  <section class="sec">
+    <div class="col stack dec">
+      <span class="dnum" aria-hidden="true">1</span>
+      <div class="stack" style="gap:16px"><span class="pillk">Decision 1 of 3</span><h2>Every screen gets one file and one address</h2></div>
+      <p>The master files are organised by what a screen is. Each product is a Figma project. Each feature, like Shopping & Cart, is a numbered file. Inside it, each page is a scenario, each section a step in that scenario, and each frame a screen, with its variants beside it.</p>
+      <p>That nesting becomes the screen's name. When a frame is exported or linked, its name says exactly where it lives, so a developer or PM can read it and go straight there.</p>
+    </div>
+    <div class="wide z board" style="margin-top:48px" data-reveal>
+      <span class="dlabel"><i>F</i>Master file structure · from my planning board, late 2024</span>
+      <Win title="Gokomodo Apps · M01 – Login & Registration">
+        <div class="miller" role="img" aria-label="Column view of the master-file structure. Team: Product Design Gokomodo. Platform: Gokomodo Apps, with Gokomodo Apps RMS and SPG Portal beside it. Module: M01 Login and Registration, with M02 to M05. Scenario: S01 Registration, with S02 Login. Section: E100 Isi Alamat, with E200 Tanpa Alamat. Frame: 100 v3, among frames 100 to 103 and their variants. The highlighted path gives the frame name M01.01 – 100 v3.">
+          {tree.map((c, ci) => (
+            <div class="mcol" style={`--i:${ci}`}>
+              <div class="mcol-h"><b>{c.level}</b><span>{c.kind}</span></div>
+              <ul role="list">
+                {c.items.map((it, ii) => <li class:list={{ on: ii === c.sel, [c.tone ?? '']: ii === c.sel && c.part }}>{it}{ii === c.sel && ci < tree.length - 1 && <i aria-hidden="true">›</i>}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div class="mname">
+          <p class="mname-code">{named.map((c) => <span class={c.tone}>{c.part}</span>)}</p>
+          <ul class="mname-key" role="list">
+            {named.map((c) => <li><span class:list={['dot', c.tone]}></span><b>{c.part.replace(/^ – /, '')}</b>{c.level} · {c.items[c.sel]}</li>)}
+          </ul>
+        </div>
+      </Win>
+    </div>
+    <p class="cap z"><b>Read a frame's name, find the frame.</b> The structure as I drew it on the planning board, redrawn here so it reads at this size. Follow the highlighted path and you get M01.01 – 100 v3: module M01, scenario 01, frame 100, variant 3. The section sets the hundreds, so section E100's frames start at 100. "Isi Alamat" is fill in address, "Tanpa Alamat" is without one, "Belanja" is shopping. <a href={img('board-structure.webp')} target="_blank" rel="noopener">See the original board</a></p>
+    <div class="wide z" style="margin-top:44px" data-reveal>
+      <Win title="M03 – Shopping Page & Cart Page · S01 – Shop Page" src={img('master-m03.webp')} alt="The S01 Shop Page in the M03 master file: three dark sections in a row. The first and largest holds the full shopping flow, step labels with green markers, phone screens linked by red arrows, and a block of ten product-card variants" width={2400} height={405} />
+    </div>
+    <p class="cap z"><b>A scenario, whole.</b> One page of the M03 master file holds the full shop flow, every step and every variant, not just the screens a sprint changed. The file's other pages are S02 Cart and S03 Checkout.</p>
+    <div class="col stack" style="margin-top:44px">
+      <p><b>What it cost.</b> A master file only helps once it holds the old screens too. So every screen designed before the switch has to be found, cleaned up and rebuilt in its new home: the same hunt, done one last time. That backfill is still going on today. <span class="tbc">who does it, and how far along?</span> Naming also became a habit to keep: a frame that skips the convention is lost again.</p>
+    </div>
+  </section>
+
+  <!-- Decision 2 -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack dec">
+      <span class="dnum" aria-hidden="true">2</span>
+      <div class="stack" style="gap:16px"><span class="pillk">Decision 2 of 3</span><h2>Release files stay for the work; master files keep the record</h2></div>
+      <p>I didn't throw out the release files. PMs and developers already reviewed in sprint pages, and that rhythm worked. What changed is where a task starts and where it ends.</p>
+      <p>A task starts by pulling the current flow out of the master file into the WIP page, so nobody designs on a stale copy. It goes through review exactly as before. Once it's approved, the designer pushes it back to the master file, merging their changes into the page, the components and the flow.</p>
+      <p>It works like branching and merging, done by hand, because the Pro plan doesn't do it for us.</p>
+    </div>
+    <div class="wide z board board-desk" style="margin-top:48px" data-reveal>
+      <span class="dlabel"><i>F</i>From my planning board · late 2024</span>
+      <Win title="FigJam · PD Workflow Restructure – Planning" src={img('board-workflow.webp')} alt="FigJam diagram titled Workflow & File Management. Three lanes: WIP Page and Design Sprint Page under a purple Release/Sprint File bar, and an orange Master Files lane. An orange arrow, Pull / Copy Section, runs from Master Files to the WIP page, with a note: copy the flow or screen related to the ticket into the WIP page. A loop labelled Design Iteration sits on the WIP lane. A blue arrow, Commit for Review, moves the design section to the sprint page. A green bar notes it needs to pass internal and external review. A blue arrow, Push – Update to Master, with notes Resolve conflict and Merge changes, ends at Master Files: update page, update component, update flow." width={2003} height={1259} />
+    </div>
+    <div class="wide z lanes" role="img" aria-label="Diagram of the routine across three places. Pull: copy the flow from the master file into the WIP page. Design: iterate in the WIP page. Commit for review: move the section to the design sprint page. Review: internal and external review, the gate before handoff. Push: update the master file, resolving conflicts and merging." data-reveal>
+      <div class="lane-h" style="grid-column:1"><b>WIP page</b><span>Release file</span></div>
+      <div class="lane-h" style="grid-column:2"><b>Design sprint page</b><span>Release file</span></div>
+      <div class="lane-h master" style="grid-column:3"><b>Master file</b><span>The record</span></div>
+      {steps.map((s, i) => {
+        const a = Math.min(s.from, s.to), b = Math.max(s.from, s.to);
+        const dir = s.from === s.to ? 'stay' : s.to > s.from ? 'right' : 'left';
+        const lanes = ['WIP page', 'Sprint page', 'Master file'];
+        const where = s.from === s.to ? lanes[s.from - 1] : `${lanes[s.from - 1]} → ${lanes[s.to - 1]}`;
+        return (
+          <div class:list={['step', dir, { gate: s.gate, master: s.from === 3 || s.to === 3 }]} style={`grid-row:${i + 2};grid-column:${a} / ${b + 1};--i:${i};--span:${b - a + 1}`}>
+            <span class="step-line" aria-hidden="true"></span>
+            <span class="step-pill"><span class="step-where">{where}</span><b>{s.label}</b>{s.note}</span>
+          </div>
+        );
+      })}
+      {[1, 2, 3].map((c) => <span class="lane-rule" style={`grid-column:${c}`} aria-hidden="true"></span>)}
+    </div>
+    <p class="cap z"><b>Pull, commit, push.</b> The routine as I drew it on the planning board. Work still moves through the release file's WIP and sprint pages; the master file is read at the start and updated at the end. Review is the gate: nothing reaches the master file before it passes.</p>
+    <div class="col z stack" style="margin-top:44px">
+      <p><b>What it cost.</b> One more step at the end of every task. Merges are manual, and if a designer forgets to push, the master file falls behind and the old problem creeps back. <span class="tbc">did this happen? how did we catch it?</span></p>
+    </div>
+  </section>
+
+  <!-- Decision 3 -->
+  <section class="sec">
+    <div class="col stack dec">
+      <span class="dnum" aria-hidden="true">3</span>
+      <div class="stack" style="gap:16px"><span class="pillk">Decision 3 of 3</span><h2>The same shelf for every product</h2></div>
+      <p>We design three products that share members, coins and vouchers: the Gokomodo app, the RMS backoffice for head office, and the GokoMart Portal for store crews. I gave each the same structure: a Figma project with its own component library, numbered master files for its features, and release files beside them.</p>
+      <p>The covers do the sorting at a glance. Master files carry a green "Master File" badge on a light cover; release files are dark with a "Design File" badge. Anyone opening a project, designer or not, can tell the record from the work in progress.</p>
+    </div>
+    <div class="wide z shelves" data-reveal>
+      <div>
+        <span class="dlabel"><i>R</i>RMS backoffice</span>
+        <Win title="Figma · RMS" src={img('browser-rms.webp')} alt="The RMS project in Figma's file browser: ten master files with matching covers, including M02 Customer, M08 Missions and Games, M01 GokoMart, M07 Voucher and M18 Admin Offers" width={1629} height={579} />
+      </div>
+      <div>
+        <span class="dlabel blue"><i>P</i>GokoMart Portal</span>
+        <Win title="Figma · GokoMart Portal" src={img('browser-portal.webp')} alt="The GokoMart Portal project in Figma's file browser: ten master files with matching covers, including M12 Prize Winners, M02 Claim Voucher, M04 Redeem GokoKoin and M01 Add Customer" width={1637} height={581} />
+      </div>
+    </div>
+    <p class="cap z"><b>Two more shelves, same system.</b> RMS and the store-crew portal each have their own numbered master files. File names are in Indonesian: "Klaim Voucher" is claim voucher, "Tambah Customer" is add customer.</p>
+  </section>
+
+  <!-- Result -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Result</span><h2>The latest screen is one file away, for everyone</h2></div>
+      <p>All three products have master files, and the team has worked this way since early 2025, while we keep backfilling older screens into them. For any flow already in a master file, finding its latest version takes under 30 seconds: open the feature's file and go to the scenario. Before, the same search took 10 to 20 minutes for a simple flow, and more than 30 when it had to be stitched together from past tasks.</p>
+      <p>The change reached past design. PMs and developers now open the master files themselves to check the latest screens, instead of asking a designer which sprint to look in. <span class="tbc">a quote from a PM or dev?</span></p>
+    </div>
+    <div class="col z stats stats3" style="margin-top:28px" data-reveal>
+      <div class="stat"><b>3</b><span>products on master files: the app, RMS and the store-crew portal</span></div>
+      <div class="stat"><b>27+</b><span>master files, one per feature <span class="tbc">exact count</span></span></div>
+      <div class="stat"><b>&lt;30 s</b><span>to find the latest version of a flow, down from 10–30+ minutes</span></div>
+    </div>
+  </section>
+
+  <!-- What I learned -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">What I learned</span><h2>File for the person looking, not the person making</h2></div>
+      <p>Organising by sprint made sense while we were designing: it matched our calendar. But a file is read far more often than it's made, and everyone reading it was asking "where is this screen?", not "what did we do in sprint 2?".</p>
+      <p class="quote">A design file is read far more often than it's made.</p>
+      <h3 style="margin-top:18px">What I'd do differently</h3>
+      <p><span class="tbc">what would you change?</span></p>
+      <p class="fine">RMS is Gokomodo's Retail Management System; the GokoMart Portal is also called the SPG or store portal. Screens and board diagrams come from Gokomodo's Figma and FigJam files; the coded diagrams are redrawn from the planning board. Search times are the team's own estimates.</p>
+    </div>
+  </section>
+</CaseShell>
+
+<style>
+  .hero { padding-top: clamp(48px, 6vw, 70px); }
+  .fine { margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+  .dlabel { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #fff; box-shadow: var(--hair); font-size: 13px; font-weight: 500; color: var(--ink); }
+  .dlabel i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 10px var(--sans); font-style: normal; }
+  .dlabel.blue i { background: var(--blue); }
+
+  /* Hero: before and after */
+  .ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; margin-top: 64px; }
+  .ba-side, .shelves > div { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .ba :global(.win), .shelves :global(.win), .board :global(.win) { width: 100%; }
+  .board { display: flex; flex-direction: column; align-items: flex-start; }
+
+  /* The hunt */
+  .hunt { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 48px; padding: 22px; border-radius: 14px; background: #fff; box-shadow: var(--hair); }
+  .rel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .rel-h { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; background: #2c2c2c; color: #fff; }
+  .rel-h b { font-size: 14px; font-weight: 600; }
+  .rel-h span { font-size: 12px; color: #b9b9bf; font-variant-numeric: tabular-nums; }
+  .spr { display: flex; flex-direction: column; gap: 8px; min-height: 78px; padding: 10px 12px; border-radius: 8px; background: var(--page); }
+  .spr-n { font-size: 12px; color: var(--muted); }
+  .frag { display: flex; flex-direction: column; padding: 6px 9px; border-radius: 6px; background: #fff4d6; color: #8a5a00; font-size: 12.5px; line-height: 1.35; }
+  .frag b { font-weight: 600; }
+  .hunt-q { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 15px; }
+  .hunt-q span { color: var(--muted); font-size: 14px; }
+  :global(.js) .hunt[data-reveal] .frag { opacity: 0; transform: scale(.92); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  :global(.js) .hunt[data-reveal].is-in .frag { opacity: 1; transform: none; }
+  :global(.js) .hunt[data-reveal].is-in .rel:nth-child(1) .frag { transition-delay: .3s; }
+  :global(.js) .hunt[data-reveal].is-in .rel:nth-child(2) .frag { transition-delay: .6s; }
+  :global(.js) .hunt[data-reveal].is-in .rel:nth-child(3) .frag { transition-delay: .9s; }
+
+  /* Decision numbers hang in the margin */
+  .dec { position: relative; }
+  .dnum { position: absolute; left: -118px; top: -14px; font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.035em; color: var(--blue); }
+
+  /* Master file structure as a column view; the board's colours mark the parts of the name */
+  .miller { display: grid; grid-template-columns: repeat(6, minmax(170px, 1fr)); overflow-x: auto; border-bottom: 1px solid var(--rule); }
+  .mcol { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--rule); }
+  .mcol:last-child { border-right: 0; }
+  .mcol-h { display: flex; flex-direction: column; gap: 1px; padding: 12px 14px 10px; border-bottom: 1px solid var(--rule); background: #fafafb; }
+  .mcol-h b { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .mcol-h span { font-size: 11.5px; color: var(--muted); }
+  .mcol ul { margin: 0; padding: 6px; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .mcol li { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 9px; border-radius: 6px; font-size: 13px; line-height: 1.35; color: var(--body); font-variant-numeric: tabular-nums; }
+  .mcol li.on { background: #e9e9ee; color: var(--ink); font-weight: 600; }
+  .mcol li.on.mod { background: #b44cff; color: #fff; }
+  .mcol li.on.pg { background: var(--blue); color: #fff; }
+  .mcol li i { font-style: normal; opacity: .6; }
+  .mname { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; padding: 20px 22px; }
+  .mname-code { font-size: clamp(32px, 3vw + 14px, 48px); font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; white-space: pre; }
+  .mname-code .mod { color: #b44cff; }
+  .mname-code .pg { color: var(--blue); }
+  .mname-key { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
+  .mname-key li { display: flex; align-items: center; gap: 8px; }
+  .mname-key b { color: var(--ink); font-weight: 600; min-width: 4.2em; font-variant-numeric: tabular-nums; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .dot.mod { background: #b44cff; }
+  .dot.pg { background: var(--blue); }
+  :global(.js) .board[data-reveal] .mcol li.on { transition: background-color .35s var(--ease), color .35s var(--ease); transition-delay: calc(250ms + var(--i) * 180ms); }
+  :global(.js) .board[data-reveal]:not(.is-in) .mcol li.on { background: transparent; color: var(--body); font-weight: 400; }
+
+  /* The routine: three lanes */
+  .lanes { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 14px 0; margin-top: 48px; padding: 24px 0; border-radius: 14px; background: #fff; box-shadow: var(--hair); }
+  .lane-h { grid-row: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 0 20px 14px; border-bottom: 1px solid var(--rule); }
+  .lane-h b { font-size: 15px; font-weight: 600; }
+  .lane-h span { font-size: 12.5px; color: var(--muted); }
+  .lane-h.master b { color: var(--blue); }
+  .lane-rule { grid-row: 1 / span 6; justify-self: center; width: 1px; background: repeating-linear-gradient(var(--rule) 0 5px, transparent 5px 10px); pointer-events: none; z-index: 0; }
+  .step { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 0 16px; min-height: 64px; }
+  .step-line { position: absolute; left: calc(100% / var(--span, 1) / 2); right: calc(100% / var(--span, 1) / 2); top: 50%; height: 2px; background: var(--ink); }
+  .step.right .step-line::after, .step.left .step-line::after { content: ''; position: absolute; top: -5px; border: 6px solid transparent; }
+  .step.right .step-line::after { right: -2px; border-left: 9px solid var(--ink); border-right: 0; }
+  .step.left .step-line::after { left: -2px; border-right: 9px solid var(--ink); border-left: 0; }
+  .step.stay .step-line { display: none; }
+  .step-pill { position: relative; display: flex; flex-direction: column; gap: 2px; max-width: 300px; padding: 9px 13px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 4px 12px rgba(0, 0, 0, .05); font-size: 13px; line-height: 1.4; color: var(--body); text-align: center; }
+  .step-pill b { font-size: 14px; color: var(--ink); }
+  .step-where { display: none; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .step.master .step-pill { box-shadow: 0 0 0 1.5px var(--blue), 0 4px 12px rgba(10, 108, 255, .12); }
+  .step.gate .step-pill { background: #e7f6ef; box-shadow: 0 0 0 1px #bfe5d2; }
+  .step.gate .step-pill b { color: #0f6e4c; }
+  :global(.js) .lanes[data-reveal] .step { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(200ms + var(--i) * 260ms); }
+  :global(.js) .lanes[data-reveal].is-in .step { opacity: 1; transform: none; }
+
+  .shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; margin-top: 48px; }
+  .stats3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  @media (max-width: 1180px) {
+    .dnum { position: static; display: block; font-size: 64px; margin-bottom: -6px; }
+  }
+  @media (max-width: 960px) {
+    .ba, .shelves { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  }
+  /* The real board on wider screens; on phones its text is too small, so the coded list stands in */
+  @media (min-width: 761px) { .lanes { display: none; } }
+  /* On phones the lanes become a list: each step names where it goes */
+  @media (max-width: 760px) {
+    .board-desk { display: none; }
+    .hunt { grid-template-columns: minmax(0, 1fr); }
+    .spr { min-height: 0; }
+    .stats3 { grid-template-columns: minmax(0, 1fr); }
+    .lanes { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 10px; }
+    .lane-h, .lane-rule { display: none; }
+    .step { grid-column: 1 !important; grid-row: auto !important; justify-content: flex-start; padding: 0; min-height: 0; }
+    .step-line { display: none; }
+    .step-pill { max-width: none; width: 100%; text-align: left; }
+    .step-where { display: block; }
+  }
+</style>

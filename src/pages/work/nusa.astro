@@ -12,14 +12,15 @@ import ModuleExplorer from '../../components/nusa/ModuleExplorer.astro';
 import TokenBoard from '../../components/nusa/TokenBoard.astro';
 import StakePicker from '../../components/nusa/StakePicker.astro';
 import ResultModal from '../../components/nusa/ResultModal.astro';
-import KycStepper from '../../components/nusa/KycStepper.astro';
+import EkycDemo from '../../components/nusa/EkycDemo.astro';
 
 const P = '/images/work/nusa/';
 const directions = [
   {
     key: 'A', name: 'Pay first', src: 'onramp-crop.webp',
-    what: 'Rupiah on top, IDRX below, and the rate on the seam between them.',
+    what: 'Rupiah on top, IDRX below, and the rate on the seam between them. Type in either one and the other follows.',
     for: 'People who start from what leaves their bank account.',
+    shipped: true,
   },
   {
     key: 'B', name: 'One big number', src: 'onramp-b-crop.webp',
@@ -44,11 +45,11 @@ const directions = [
     <span class="dotfade"></span>
     <div class="col z stack" style="gap:26px">
       <a class="back" href="/#studio">← All work</a>
-      <span class="kick">Case study · Freelance · NusaFinance · <span class="tbc">[Year]</span></span>
+      <span class="kick">Case study · Freelance · NusaFinance · 2024</span>
       <h1>A rupiah front door to DeFi</h1>
       <p class="lede">NusaFinance lets people buy IDRX, a rupiah stablecoin, with rupiah, put it to work in staking, lending and liquidity pools, and cash out to a bank account or e-wallet. I designed the web app's interface and the system that holds it together.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>UI designer, freelance <span class="tbc">[scope: solo? with whom?]</span></dd></div>
+        <div><dt>Role</dt><dd>Solo UI designer, freelance</dd></div>
         <div><dt>Scope</dt><dd>191 desktop screens across 20 flows</dd></div>
         <div><dt>Surfaces</dt><dd>On- and off-ramp, e-KYC, staking, lending, pools, governance</dd></div>
         <div><dt>Status</dt><dd>Product live at <a href="https://app.nusa.io/" rel="noopener">app.nusa.io</a></dd></div>
@@ -105,7 +106,7 @@ const directions = [
         <article class="dir" data-reveal>
           <div class="dir-shot"><img src={P + d.src} alt={`On-ramp direction ${d.key}: ${d.name}.`} width="620" height="860" loading="lazy" decoding="async" /></div>
           <div class="dir-text">
-            <span class="tag">Direction {d.key}</span>
+            <span class="dir-tags"><span class="tag">Direction {d.key}</span>{d.shipped && <span class="tag tag-ship">Shipped</span>}</span>
             <h3>{d.name}</h3>
             <p class="dir-what">{d.what}</p>
             <p class="dir-for"><span>Optimises for</span>{d.for}</p>
@@ -113,7 +114,7 @@ const directions = [
         </article>
       ))}
     </div>
-    <p class="cap">All three are in the handoff file. <span class="tbc">[TO CONFIRM: which direction shipped, and why]</span></p>
+    <p class="cap"><b>Direction A shipped.</b> People know what their own rupiah is worth far better than the value of a token, so the amount starts from the money leaving their bank. It beat B because both fields take typing: change what you pay or what you buy, and the other updates to match. B makes you flip a toggle to edit the second number, and A still covers C's case, since you can type the exact IDRX you need. All three are in the handoff file.</p>
   </section>
 
   <!-- ============ 04 Earn ============ -->
@@ -153,15 +154,33 @@ const directions = [
     <div class="col z stack">
       <div class="stack" style="gap:16px"><span class="pillk">Cashing out</span><h2>Back to rupiah, to a name you trust</h2></div>
       <p>The off-ramp mirrors the on-ramp: sell IDRX or USDT on top, see the rupiah you'll receive below, with the same rate chip on the seam. The difference is where the money goes. You pick a saved recipient, or add one: a personal or business account, at a bank or an e-wallet like GoPay, saved for next time.</p>
-      <p>Unlimited purchases need a verified account. The e-KYC flow breaks that into three steps and shows where you are in it the whole way.</p>
     </div>
     <div class="wide z two cash" style="margin-top:56px">
       <Win title="app.nusa.io · Off-ramp" src={P + 'offramp.webp'} alt="Off-ramp screen: sell 100,000 IDRX on Polygon, receive 101,000 IDR, choose a bank account or e-wallet, Connect Wallet button." width={1512} height={1170} dark />
       <Win title="Off-ramp · Add recipient" src={P + 'add-recipient.webp'} alt="Add Recipient dialog: Personal or Business account, GoPay as receiver platform, e-wallet phone number, label, and Save to Recipient List." width={1512} height={1213} dark />
     </div>
-    <div class="mid z kyc-row" style="margin-top:28px" data-reveal>
-      <KycStepper />
-      <p class="kyc-cap"><b>e-KYC, three steps.</b> The tracker stays on screen through the camera steps, with tips for a usable photo: good light, a plain background, a sharp image.</p>
+  </section>
+
+  <!-- ============ 06b e-KYC ============ -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">e-KYC</span><h2>Each step says what it needs before it asks</h2></div>
+      <p>A verified account unlocks unlimited purchases, so verification couldn't feel like a wall. It's three steps, Upload KTP, Face Comparison and Liveness Test, with the tracker on screen the whole way.</p>
+      <p>Every step lists what it needs before it asks for anything: the file rules before the ID upload, and light and background tips before the camera opens. When a check fails, the message says how to fix it, not just that it failed.</p>
+    </div>
+    <div class="mid kyc-row" style="margin-top:48px" data-reveal>
+      <EkycDemo />
+      <p class="kyc-cap"><b>Motion, specced in comments.</b> A static frame can't show movement, so I pinned a reference to each one for the developers: an animated drop zone over a fading grid and a stepper from open-source UI libraries, and Lottie loops for the passport, the face scan and the face check. This demo rebuilds that motion in code. Click a step to jump to it.</p>
+    </div>
+    <div class="mid two kyc-stills" style="margin-top:40px">
+      <figure data-reveal>
+        <img src={P + 'ekyc-foreign.webp'} alt="Send KYC as Non Indonesian dialog: foreigners email support with their passport information, with a checklist of the documents to prepare and a Send Email button." width="480" height="630" loading="lazy" decoding="async" />
+        <figcaption><b>A way out for foreigners.</b> The KTP is an Indonesian ID card, so the first step has an “I'm not Indonesian” button. It opens a checklist for verifying by email with a passport.</figcaption>
+      </figure>
+      <figure data-reveal>
+        <img src={P + 'ekyc-retry.webp'} alt="Liveness Test with an error banner: We couldn't detect your face. Please make sure your face is fully visible and well lit, then try again." width="588" height="493" loading="lazy" decoding="async" />
+        <figcaption><b>Errors that say what to do.</b> If the liveness check can't find a face, the banner names the fix: make sure your face is fully visible and well lit, then try again.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -176,16 +195,18 @@ const directions = [
       <div class="stat"><b data-count="3">3</b><span>directions for the on-ramp amount card</span></div>
       <div class="stat"><b data-count="1">1</b><span>accent colour across all of it</span></div>
     </div>
-    <p class="cap">Counted from the NUSA Handoff Figma file. <span class="tbc">[TO CONFIRM: any outcome numbers you can share, e.g. users or volume after launch]</span></p>
+    <p class="cap">Counted from the NUSA Handoff Figma file.</p>
   </section>
 
   <!-- ============ 08 Reflection ============ -->
   <section class="sec">
     <span class="dotfade"></span>
     <div class="col z stack">
-      <div class="stack" style="gap:16px"><span class="pillk">Reflection</span><h2><span class="tbc">[What this project taught me about designing for money]</span></h2></div>
-      <p><span class="tbc">[Lesson 1: e.g. what designing for people new to crypto changed in your choices]</span></p>
-      <p><span class="tbc">[Lesson 2: e.g. what you'd do differently with the system or the handoff]</span></p>
+      <div class="stack" style="gap:16px"><span class="pillk">Reflection</span><h2>With money, show the cost before the click</h2></div>
+      <p>Almost every decision on this project came back to one rule. People who start with rupiah aren't used to crypto, and they won't press a button whose result they can't predict. So the price of each choice shows up before the commitment: the rate on the amount card, the Locked chip on a term, the cost of leaving early in the unbond dialog, the recipient's name before the money leaves.</p>
+      <p>Restraint was the other half. On screens this dense, every extra colour or new layout is one more thing to read. One green, one gradient and one shape for every outcome left people's attention for the numbers that matter.</p>
+      <h3 style="margin-top:18px">What I'd do differently</h3>
+      <p>I'd test the amount card with people before handing it off. Pay first shipped on sound reasoning: people know what their own rupiah is worth. But that was a judgement, not evidence. A short test with first-time buyers would have confirmed which number they need to see first, and given the team a finding to point to, not just my word. <span class="tbc">draft: is this true for you?</span></p>
       <p class="fineprint">Screens are from the NUSA Handoff Figma file; names, balances and addresses in them are mock data. The dark demos on this page are recreations in code, not the production app.</p>
     </div>
   </section>
@@ -235,9 +256,11 @@ const directions = [
   .dir:hover .dir-shot img { transform: translateY(-6%); }
   .dir-text { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 24px; }
   .dir-text h3 { font-size: 20px; }
+  .dir-tags { display: flex; gap: 6px; }
+  .tag-ship { background: #e3f6ed; color: #057a55; }
   .dir-what { font-size: 15px !important; line-height: 1.55 !important; }
   .dir-for { display: flex; flex-direction: column; gap: 4px; margin-top: 4px !important; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px !important; line-height: 1.5 !important; color: var(--ink) !important; }
-  .dir-for span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .dir-for span { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   @media (max-width: 900px) { .dirs { grid-template-columns: minmax(0, 1fr); max-width: 440px; } .dir-shot { aspect-ratio: 620 / 560; } }
   @media (prefers-reduced-motion: reduce) { .dir, .dir-shot img { transition: none; } .dir:hover, .dir:hover .dir-shot img { transform: none; } }
 
@@ -255,6 +278,11 @@ const directions = [
   .kyc-cap { font-size: 15px !important; line-height: 1.6 !important; color: var(--muted) !important; }
   .kyc-cap b { color: var(--ink); }
   @media (max-width: 860px) { .kyc-row { grid-template-columns: minmax(0, 1fr); } }
+  .kyc-stills { align-items: start; }
+  .kyc-stills figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .kyc-stills img { display: block; width: 100%; height: auto; border-radius: 14px; background: #101010; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 18px 44px rgba(0, 0, 0, .14); }
+  .kyc-stills figcaption { font-size: 15px; line-height: 1.6; color: var(--muted); }
+  .kyc-stills figcaption b { color: var(--ink); }
 
   .fineprint { margin-top: 10px !important; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; }
 </style>

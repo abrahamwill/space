@@ -1,0 +1,202 @@
+---
+/**
+ * The e-KYC flow from the Techtonix Figma file, replayed in code: Upload KTP → Face Comparison → Liveness Test → verified.
+ * The motion follows the references pinned as comments on each frame (an animated drop zone over a grid,
+ * a stepper, scan and face-ID loops); it is a recreation, not the shipped animation.
+ * Autoplays while on screen; the step buttons jump to a step and pause the loop for a while.
+ */
+import Icon from './Icons.astro';
+const steps =['Upload KTP', 'Face Comparison', 'Liveness Test'];
+// The face-scan corner brackets, shared by two scenes.
+const brackets = 'M8 26V14a6 6 0 0 1 6-6h12M74 8h12a6 6 0 0 1 6 6v12M92 74v12a6 6 0 0 1-6 6H74M26 92H14a6 6 0 0 1-6-6V74';
+---
+<div class="ek nusa-ui" data-ek data-s="0">
+  <div class="ek-top">
+    <span class="ek-badge" aria-hidden="true"><Icon name="id" size={22} /></span>
+    <div><b>Verify your Account</b><span>Complete your KYC to unlock exclusive features and unlimited amount of crypto purchases.</span></div>
+  </div>
+
+  <div class="ek-card">
+    <ol class="ek-steps" role="list">
+      {steps.map((label, i) => (
+        <li class="ek-step">
+          <button type="button" data-go={i} aria-label={`Show step ${i + 1}: ${label}`}>
+            <span class="ek-dot" aria-hidden="true"><span class="ek-num">{i + 1}</span><svg class="ek-tick" viewBox="0 0 24 24"><path d="M6 12.5 10.2 16.5 18 8" /></svg></span>
+            <span class="ek-label">{label}</span>
+          </button>
+        </li>
+      ))}
+      <li class="ek-line" aria-hidden="true"><span></span></li>
+    </ol>
+
+    <div class="ek-stage" aria-hidden="true">
+      <!-- 1. Upload KTP: a file lands in the drop zone and becomes the card -->
+      <div class="ek-scene" data-scene="0">
+        <b class="ek-h">Upload KTP</b>
+        <span class="ek-sub">Click on button, paste or drag &amp; drop to upload your KTP image</span>
+        <div class="ek-drop">
+          <span class="ek-zone"><svg viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.6 1.5A3.5 3.5 0 0 1 17 17" /><path d="M12 12v7M9.5 14.5 12 12l2.5 2.5" /></svg></span>
+          <span class="ek-file"><span></span><span></span><span></span></span>
+          <img class="ek-ktp" src="/images/work/nusa/ekyc-ktp.webp" alt="" width="302" height="207" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <!-- 2. Face Comparison: a scan line sweeps the profile -->
+      <div class="ek-scene" data-scene="1">
+        <div class="ek-face">
+          <svg viewBox="0 0 100 100"><path class="ek-br" d={brackets} /><circle class="ek-g" cx="50" cy="40" r="9" /><path class="ek-g" d="M30 72a20 20 0 0 1 40 0" /></svg>
+          <span class="ek-scan"></span>
+        </div>
+        <span class="ek-sub">Take pictures with maximum brightness.</span>
+        <span class="ek-btn"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5Z" /><circle cx="12" cy="12.5" r="3.2" /></svg>Take Photo</span>
+      </div>
+
+      <!-- 3. Liveness Test: the brackets close in, the face smiles, a ring completes -->
+      <div class="ek-scene" data-scene="2">
+        <div class="ek-face">
+          <svg viewBox="0 0 100 100"><circle class="ek-ring" cx="50" cy="50" r="46" pathLength="100" /><path class="ek-br ek-pulse" d={brackets} /><path class="ek-g" d="M38 36v8M62 36v8" /><path class="ek-g" d="M50 42v10h-3" /><path class="ek-g ek-smile" d="M36 60q14 12 28 0" /></svg>
+        </div>
+        <span class="ek-sub">Position your face in the circle.</span>
+        <span class="ek-btn">Start<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M10 9l3 3-3 3" /></svg></span>
+      </div>
+
+      <!-- 4. Verified -->
+      <div class="ek-scene" data-scene="3">
+        <span class="ek-win">
+          <svg class="ek-sparks" viewBox="0 0 140 140"><path d="M58 18q-3 4-1 8" /><path d="M92 20q2 3 0 6t1 4" /><path d="M22 66q4-3 8 0" /><path d="M112 66q4-3 7-1" /><path d="M32 108q4-2 6-8" /></svg>
+          <span class="ek-ok"><svg viewBox="0 0 24 24"><path d="M7 12.5 10.6 16 17 9" pathLength="1" /></svg></span>
+        </span>
+        <b class="ek-h ek-big">Account Verified</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HOLD = [3400, 3000, 3200, 2600];
+  document.querySelectorAll<HTMLElement>('[data-ek]').forEach((root) => {
+    const scenes = [...root.querySelectorAll<HTMLElement>('.ek-scene')];
+    const items = [...root.querySelectorAll<HTMLElement>('.ek-step')];
+    const line = root.querySelector<HTMLElement>('.ek-line span')!;
+    let s = 0, visible = false, timer = 0, pausedUntil = 0;
+    const show = (k: number) => {
+      s = k;
+      root.dataset.s = String(k);
+      scenes.forEach((el, i) => el.classList.toggle('is-on', i === k));
+      items.forEach((el, i) => { el.classList.toggle('done', i < k); el.classList.toggle('on', i === k); });
+      line.style.transform = `scaleX(${Math.min(k, 2) / 2})`;
+    };
+    const tick = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (visible && !document.hidden && Date.now() > pausedUntil) show((s + 1) % scenes.length);
+        tick();
+      }, HOLD[s]);
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => {
+      pausedUntil = Date.now() + 9000;
+      show(Number(b.dataset.go));
+    }));
+    show(0);
+    if (reduce) return;
+    new IntersectionObserver(([e]) => {
+      const was = visible;
+      visible = e.isIntersecting;
+      if (visible && !was) show(0);
+    }, { threshold: .35 }).observe(root);
+    tick();
+  });
+</script>
+
+<style>
+  .ek { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 16px; background: #101010; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 24px 60px rgba(0, 0, 0, .22); color: var(--n-t1); }
+  .ek-top { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 12px; background: #181818; }
+  .ek-badge { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 10px; background: var(--n-green-10); color: var(--n-green); }
+  .ek-top div { display: flex; flex-direction: column; gap: 3px; }
+  .ek-top b { font-weight: 500; font-size: 14px; }
+  .ek-top span { font-size: 12px; line-height: 1.5; color: var(--n-t3); }
+
+  .ek-card { display: flex; flex-direction: column; gap: 16px; padding: 18px 16px 16px; border-radius: 12px; background: #181818; }
+  .ek-steps { position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ek-step { position: relative; z-index: 1; display: flex; justify-content: center; }
+  .ek-step button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: 8px; padding: 2px 4px; }
+  .ek-step button:focus-visible { outline: 2px solid var(--n-green); outline-offset: 2px; }
+  .ek-dot { position: relative; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #282828; color: var(--n-t3); font-size: 11px; font-weight: 600; box-shadow: 0 0 0 4px #181818; transition: background .35s, color .35s, box-shadow .35s; }
+  .ek-dot > * { grid-area: 1 / 1; transition: opacity .25s, transform .3s var(--ease); }
+  .ek-tick { width: 15px; height: 15px; fill: none; stroke: #0d0d0d; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.4); }
+  .ek-step.on .ek-dot { background: var(--n-green); color: transparent; box-shadow: 0 0 0 4px #181818, 0 0 0 7px var(--n-green-20); }
+  .ek-step.on .ek-num { opacity: 0; }
+  .ek-step.on .ek-dot::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #0d0d0d; }
+  .ek-step.done .ek-dot { background: var(--n-green); }
+  .ek-step.done .ek-num { opacity: 0; transform: scale(.4); }
+  .ek-step.done .ek-tick { opacity: 1; transform: none; }
+  .ek-label { font-size: 11.5px; color: var(--n-t3); transition: color .3s; white-space: nowrap; }
+  .ek-step.on .ek-label { color: var(--n-t1); }
+  .ek-line { position: absolute; left: calc(100% / 6); right: calc(100% / 6); top: 15px; height: 2px; background: #2e2e2e; }
+  .ek-line span { display: block; height: 100%; background: var(--n-green); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+
+  /* The stage: a fading grid, as in the file's reference */
+  .ek-stage { position: relative; height: 290px; border-radius: 10px; background: #121212; overflow: hidden; }
+  .ek-stage::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); background-size: 28px 28px; background-position: center; -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); }
+  .ek-scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px; text-align: center; opacity: 0; transform: translateY(8px); transition: opacity .18s, transform .18s; pointer-events: none; }
+  .ek-scene.is-on { opacity: 1; transform: none; transition: opacity .35s .2s, transform .45s var(--ease) .2s; }
+  .ek-h { font-size: 13px; font-weight: 500; }
+  .ek-sub { font-size: 11.5px; line-height: 1.5; color: var(--n-t3); max-width: 300px; }
+
+  /* 1. Upload: the file flies in, the zone lights up, the card takes its place */
+  .ek-drop { position: relative; width: 230px; height: 158px; display: grid; place-items: center; margin-top: 4px; }
+  .ek-zone { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 10px; border: 1.5px dashed var(--n-green); background: rgba(255, 255, 255, .03); color: var(--n-t2); }
+  .ek-zone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ek-file { position: absolute; left: 50%; top: 50%; width: 64px; height: 44px; margin: -22px 0 0 -32px; border-radius: 6px; background: #2a2a2a; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 10px 24px rgba(0, 0, 0, .4); display: flex; flex-direction: column; gap: 5px; padding: 9px; box-sizing: border-box; opacity: 0; }
+  .ek-file span { height: 4px; border-radius: 2px; background: #444; }
+  .ek-file span:first-child { width: 60%; background: var(--n-green); opacity: .7; }
+  .ek-ktp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 9px; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); }
+  .is-on .ek-zone { animation: ek-zone 3.4s var(--ease) both; }
+  .is-on .ek-file { animation: ek-file 3.4s var(--ease) both; }
+  .is-on .ek-ktp { animation: ek-ktp 3.4s var(--ease) both; }
+  @keyframes ek-zone { 0%, 22% { transform: none; background: rgba(255, 255, 255, .03); } 34% { transform: scale(1.08); background: var(--n-green-10); } 44% { transform: scale(1.08); opacity: 1; } 54%, 100% { transform: scale(1.6); opacity: 0; } }
+  @keyframes ek-file { 0% { opacity: 0; transform: translate(120px, -70px) rotate(14deg); } 10% { opacity: 1; } 32% { opacity: 1; transform: none; } 42%, 100% { opacity: 0; transform: scale(.7); } }
+  @keyframes ek-ktp { 0%, 42% { opacity: 0; transform: scale(.55); } 58%, 100% { opacity: 1; transform: none; } }
+
+  /* 2 and 3. Face scans */
+  .ek-face { position: relative; width: 108px; height: 108px; }
+  .ek-face svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ek-br { stroke: #3a3a3a; stroke-width: 6; }
+  .ek-g { stroke: var(--n-green); stroke-width: 6; }
+  .ek-scan { position: absolute; left: 12%; right: 12%; top: 14%; height: 3px; border-radius: 2px; background: var(--n-green); box-shadow: 0 0 14px 2px var(--n-green-20); opacity: 0; }
+  .is-on .ek-scan { animation: ek-scan 1.5s ease-in-out .3s 2 alternate both; }
+  @keyframes ek-scan { 0% { opacity: 0; transform: translateY(0); } 12%, 88% { opacity: 1; } 100% { opacity: .9; transform: translateY(78px); } }
+  .ek-ring { stroke: var(--n-green); stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 0; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .is-on .ek-ring { animation: ek-ring 3.2s var(--ease) both; }
+  @keyframes ek-ring { 0%, 30% { stroke-dashoffset: 100; } 78%, 100% { stroke-dashoffset: 0; } }
+  .ek-pulse { transform-origin: 50% 50%; }
+  .is-on .ek-pulse { animation: ek-pulse 3.2s var(--ease) both; }
+  @keyframes ek-pulse { 0% { transform: scale(1.15); stroke: #3a3a3a; } 25% { transform: scale(.94); } 40% { transform: scale(1); } 78%, 100% { transform: scale(1); stroke: var(--n-green); } }
+  .ek-smile { transform-origin: 50% 62%; }
+  .is-on .ek-smile { animation: ek-smile 3.2s var(--ease) both; }
+  @keyframes ek-smile { 0%, 45% { transform: scaleY(.15); } 62%, 100% { transform: none; } }
+  .ek-btn { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 7px; background: #2a2a2a; font-size: 11.5px; color: var(--n-t2); }
+  .ek-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 4. Verified */
+  /* Matches the handoff's newer success modal: a glossy check in a soft halo, with sparks */
+  .ek-win { position: relative; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); }
+  .ek-sparks { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px 0 0 -75px; overflow: visible; fill: none; stroke: #7dffa8; stroke-width: 1.6; stroke-linecap: round; opacity: .8; }
+  .ek-ok { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8dffa9, #22d45f 55%, #12a944); box-shadow: inset 0 -3px 6px rgba(0, 0, 0, .18), inset 0 2px 3px rgba(255, 255, 255, .45), 0 6px 18px rgba(34, 212, 95, .35); }
+  .ek-ok svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2)); }
+  .ek-big { font-size: 17px; }
+  .is-on .ek-win { animation: ek-pop .55s cubic-bezier(.3, 1.4, .5, 1) both; }
+  .is-on .ek-ok { animation: ek-pop .55s cubic-bezier(.3, 1.6, .5, 1) .12s both; }
+  .is-on .ek-ok svg { animation: ek-draw .4s var(--ease) .45s both; }
+  .is-on .ek-sparks { animation: ek-sparks 1s var(--ease) .4s both; }
+  @keyframes ek-pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes ek-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes ek-sparks { from { transform: scale(.6) rotate(-12deg); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: .8; } }
+
+  @media (max-width: 480px) { .ek-label { font-size: 10.5px; white-space: normal; text-align: center; } .ek-stage { height: 270px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .ek *, .ek *::before, .ek *::after { animation: none !important; transition: none !important; }
+    .ek-zone, .ek-file { display: none; }
+  }
+</style>

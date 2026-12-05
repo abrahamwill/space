@@ -94,7 +94,7 @@ const heads: { label: string; where: string; words: Word[] }[] = [
   .chip.grey { display: grid; grid-template-rows: repeat(3, 1fr); overflow: hidden; }
   .sw-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .sw-text b { font-weight: 600; font-size: 15px; }
-  .sw-text code { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .sw-text code { font-family: var(--code); font-size: 11px; color: var(--muted); }
   .sw-text span { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
 
   .specimen {
@@ -105,9 +105,9 @@ const heads: { label: string; where: string; words: Word[] }[] = [
     box-shadow: 0 0 0 .5px rgba(0, 0, 0, .4), 0 24px 60px rgba(0, 0, 0, .18);
     min-height: 380px;
   }
-  .spec-top { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--gm-muted); }
+  .spec-top { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 500; color: var(--gm-muted); }
   .spec-stage { display: grid; align-items: center; flex: 1; }
-  .hd { grid-area: 1 / 1; margin: 0; font-weight: 600; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -.035em; color: #fff; text-wrap: balance; visibility: hidden; }
+  .hd { grid-area: 1 / 1; margin: 0; font-weight: 600; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -.025em; color: #fff; text-wrap: balance; visibility: hidden; }
   .hd.is-on { visibility: visible; }
   .hd .w { display: inline-block; opacity: 0; transform: translateY(.35em); transition: opacity .35s var(--gm-ease), transform .5s var(--gm-ease), color .5s ease; transition-delay: calc(var(--d) * 45ms); }
   .hd.is-on .w { opacity: 1; transform: none; }

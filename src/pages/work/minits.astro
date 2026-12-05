@@ -1,0 +1,498 @@
+---
+/**
+ * Case study: Minits, a pandemic supermarket app designed for Gemastik XIII (2020), the national
+ * student ICT competition. An archive case that shows a complete research process.
+ * Sources: the team's final report ("Minits_Laporan Akhir", 146 pages), the "Minits v2" Figma file
+ * (screens, research boards, test photos) and the "Minits_Presentasi" deck (iteration screens).
+ * The store audit, test plan and mission table are coded from the report's tables.
+ * [Gold chips] are for the owner to confirm before publishing.
+ */
+import CaseShell from '../../layouts/CaseShell.astro';
+import Win from '../../components/case2/Win.astro';
+import Prints from '../../components/case2/Prints.astro';
+import Phone from '../../components/case2/Phone.astro';
+
+const img = (f: string) => `/images/work/minits/${f}`;
+
+// Field study, 29 Aug 2020: the Ministry of Trade's COVID-19 protocol checked in nine stores (report, Table 3.4).
+// 1 = followed, 0 = not followed, null = couldn't be observed. Store names are abbreviated as in the report.
+const rules = [
+  { id: 'P1', label: 'Staff wear masks and gloves' },
+  { id: 'P2', label: 'Temperature check at the door' },
+  { id: 'P3', label: 'Visitors capped at 30% of normal', key: true },
+  { id: 'P4', label: 'Hand-washing stations and distancing' },
+  { id: 'P5', label: 'Staff warned for not wearing masks' },
+  { id: 'P6', label: 'Staff warned for not cleaning up' },
+  { id: 'P7', label: 'Supplier deliveries scheduled' },
+  { id: 'P8', label: 'Open space used, 2 m apart' },
+  { id: 'Q1', label: 'Tools cleaned before and after' },
+  { id: 'Q2', label: 'Staff gloves on, hands washed' },
+  { id: 'Q3', label: 'No direct contact with shoppers' },
+];
+const strict = [1, 1, 0, 1, 1, null, null, 1, 1, 1, 1];
+const loose = [1, 0, 0, 1, 0, null, null, 1, 1, 0, 1];
+const full = [1, 1, 1, 1, 1, null, null, 1, 1, 1, 1];
+const stores = [
+  { name: 'G', area: 'Sudirman', r: strict },
+  { name: 'R', area: 'Kuningan', r: strict },
+  { name: 'T', area: 'Kuningan', r: loose },
+  { name: 'F', area: 'Senopati', r: loose },
+  { name: 'S', area: 'Senopati', r: loose },
+  { name: 'K', area: 'Sudirman', r: strict },
+  { name: 'G', area: 'Bintaro', r: full },
+  { name: 'T', area: 'Bintaro', r: strict },
+  { name: 'A', area: 'Cakung', r: full },
+];
+
+// The test plan, from the report's chapter 3.
+const rounds = [
+  {
+    name: 'Round 1', when: 'First prototype',
+    steps: ['Heuristic evaluation against Nielsen’s 10 heuristics', '10 moderated tests: 5 young adults, 5 homemakers', '4 missions on Maze, remote or in person', '3 expert reviews'],
+    out: 'SUS 79.75 · SEQ 6.15 · MAUS 90',
+  },
+  {
+    name: 'Round 2', when: '7 fixes in',
+    steps: ['10 new testers, same split, same 4 missions', '3 new experts', 'Lookback added to record sessions'],
+    out: 'SUS 85.91 · SEQ 6.43 · MAUS 91',
+  },
+  {
+    name: 'Round 3', when: '7 more fixes',
+    steps: ['Problems grouped and rated again', 'Fixes designed into the final prototype'],
+    out: 'Not tested again',
+  },
+];
+
+// Mission usability scores (Maze), out of 100, from the report's Tables 3.8 and 3.14.
+const missions = [
+  { name: 'Check how crowded and safe a store is', r1: 94, r2: 92 },
+  { name: 'Report a store’s crowd and protocols', r1: 90, r2: 95 },
+  { name: 'Order groceries for self pick-up', r1: 85, r2: 87 },
+  { name: 'Show the order’s QR code', r1: 90, r2: 89 },
+];
+const fieldPhotos = [
+  { src: img('field-1.webp'), alt: "A COVID-19 risk-mitigation notice taped up at a supermarket checkout, with a cashier in a face shield behind it", caption: 'A risk notice at the till' },
+  { src: img('field-2.webp'), alt: 'A long warehouse-style aisle with masked shoppers and red trolleys', caption: 'A warehouse-style aisle' },
+  { src: img('field-3.webp'), alt: 'A busy checkout: masked shoppers queue close together while a masked cashier works behind a plastic screen', caption: 'Masks and screens at the till' },
+  { src: img('field-4.webp'), alt: 'Black X floor markings and a blue line for distancing near the entrance of a supermarket', caption: 'Floor marks for distancing' },
+  { src: img('field-5.webp'), alt: 'Someone washes their hands at a portable hand-washing station outside a store entrance', caption: 'Hand-washing at the door' },
+  { src: img('field-6.webp'), alt: "Signs on a store's glass door: a government notice, and 'Wajib memakai masker' (masks required) from 1 July 2020", caption: "'Masks required' on the door" },
+];
+const testPhotos = [
+  { src: img('ut1-1.webp'), alt: 'A remote test on a video call: the prototype shared on screen above the tester and a facilitator', caption: 'Young adult, video call' },
+  { src: img('ut1-2.webp'), alt: 'A remote test on a video call with two people on camera', caption: 'Young adult, video call' },
+  { src: img('ut1-3.webp'), alt: 'A masked tester at an office uses the prototype on a phone', caption: 'Young adult, at work' },
+  { src: img('ut1-4.webp'), alt: 'A tester at home looks at the prototype on a phone', caption: 'Young adult, at home' },
+  { src: img('ut1-5.webp'), alt: 'A tester on a video call holds a phone with the prototype up to the camera', caption: 'Young adult, video call' },
+  { src: img('ut1-6.webp'), alt: 'A homemaker on a bed scrolls the prototype on a phone', caption: 'Homemaker, at home' },
+  { src: img('ut1-7.webp'), alt: "Over a tester's shoulder: a finger about to tap the prototype's home screen", caption: 'Homemaker, at home' },
+  { src: img('ut1-8.webp'), alt: 'A homemaker smiles at the prototype on a phone, under a painting', caption: 'Homemaker, at home' },
+  { src: img('ut1-9.webp'), alt: 'A homemaker in glasses concentrates on the prototype on a phone', caption: 'Homemaker, at home' },
+  { src: img('ut1-10.webp'), alt: 'A masked homemaker on a wooden chair taps through the prototype', caption: 'Homemaker, at home' },
+];
+---
+<CaseShell
+  title="Check the store before you leave home"
+  description="Case study: Minits, a pandemic supermarket app designed for Gemastik XIII 2020. As research lead of a team of three, I ran a nine-store field audit, a 132-person survey, six interviews and two rounds of usability testing. We placed 4th of 500+ teams."
+  crumb="Minits"
+  next={{ href: '/work/figma-workflow', title: 'Filed by feature, not by sprint', line: 'Design ops · restructuring a design team’s Figma from sprints to features.' }}
+>
+  <!-- Hero -->
+  <section class="sec hero">
+    <span class="dotfade"></span>
+    <div class="col z stack" style="gap:26px">
+      <a class="back" href="/#work">← All work</a>
+      <span class="kick">Case study · Minits · Gemastik XIII, 2020</span>
+      <h1>Check the store before you leave home</h1>
+      <p class="lede">In 2020, people in Jakarta kept shopping at supermarkets through the pandemic, and kept worrying while they did. Our team of three researched why, then designed Minits: an app that shows how crowded a store is and which health rules it follows, reported by the shoppers who were just there. It placed 4th of more than 500 teams at Gemastik, Indonesia's national student tech competition.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Team lead and research lead, in a team of three</dd></div>
+        <div><dt>Time</dt><dd>Aug – Oct 2020 <span class="tbc">end month?</span>, as a computer science student</dd></div>
+        <div><dt>Research</dt><dd>9 stores, 132 survey replies, 6 interviews, 20 usability tests, 6 expert reviews</dd></div>
+        <div><dt>Result</dt><dd>4th of 500+ teams, UX design category <span class="tbc">category name?</span></dd></div>
+      </dl>
+    </div>
+    <div class="wide z" style="margin-top:64px" data-reveal>
+      <Prints label="Field study photos, 29 August 2020" photos={fieldPhotos} cols={3} eager />
+    </div>
+    <p class="cap z"><b>Where the research started, 29 August 2020.</b> We visited nine supermarkets in Jakarta and South Tangerang on one Saturday and checked each against the government's health rules. The signs were everywhere. Whether the rules were followed was another matter.</p>
+  </section>
+
+  <!-- My role -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">My role</span><h2>Three people, every session together</h2></div>
+      <p>I led the team and the research: what we needed to learn, which method answered it, and in what order. With only three of us, we ran every method together, from the store visits to the last usability test. We split the rest: the 146-page report and the screens in Figma.</p>
+      <p>This was a competition, not a product, so we had what a business rarely gives: time to run the whole process, twice. That is why it's here. Nothing in my work since has matched it for research depth.</p>
+    </div>
+  </section>
+
+  <!-- Field study -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Observe</span><h2>The rule stores broke most was the one shoppers can't see</h2></div>
+      <p>We started in the stores, not with a form. In May 2020 the Ministry of Trade had published a health protocol for markets and shops. We turned its 11 rules into a checklist and scored each store on the spot, and took notes on people, objects, environment, messages and services with the POEMS framework.</p>
+      <p>Most rules held. Masks, hand-washing and floor markings were in every store. One rule failed almost everywhere: the cap on visitors, at 30% of a normal day. Seven of the nine stores didn't control it. It's also the one rule a shopper can't check from outside: you only find out how crowded a store is once you're already in it.</p>
+    </div>
+    <div class="mid z audit-wrap" data-reveal>
+      <div class="audit" role="table" aria-label="Field study results: nine stores checked against 11 health rules. The visitor cap of 30% was not followed in 7 of 9 stores. Three stores also skipped temperature checks, warnings for staff without masks, and staff gloves.">
+        <div class="a-row a-head" role="row">
+          <span class="a-store" role="columnheader">Store</span>
+          {rules.map((r) => <span role="columnheader" class:list={['a-rule', { key: r.key }]} title={r.label}>{r.id}</span>)}
+        </div>
+        {stores.map((s, si) => (
+          <div class="a-row" role="row" style={`--i:${si}`}>
+            <span class="a-store" role="rowheader"><b>{s.name}</b> {s.area}</span>
+            {s.r.map((v, ri) => (
+              <span role="cell" class:list={['a-cell', v === 1 ? 'ok' : v === 0 ? 'no' : 'na', { key: rules[ri].key }]} aria-label={`${rules[ri].label}: ${v === 1 ? 'followed' : v === 0 ? 'not followed' : 'not observed'}`}></span>
+            ))}
+          </div>
+        ))}
+        <div class="a-foot">
+          <span class="a-legend"><i class="a-cell ok"></i>Followed</span>
+          <span class="a-legend"><i class="a-cell no"></i>Not followed</span>
+          <span class="a-legend"><i class="a-cell na"></i>Couldn't observe</span>
+          <span class="a-callout"><b>P3, visitors capped at 30%:</b> missed by 7 of 9</span>
+        </div>
+      </div>
+      <ol class="a-key" role="list">
+        {rules.map((r) => <li class:list={{ key: r.key }}><b>{r.id}</b>{r.label}</li>)}
+      </ol>
+    </div>
+    <p class="cap z"><b>Nine stores, eleven rules.</b> Redrawn from our field notes. The P rules are for whoever runs the store, the Q rules for its staff. P6 and P7 happen out of sight, so we couldn't score them. Store names are shortened to a letter, as in our report. <a href={img('poems.webp')} target="_blank" rel="noopener">See the POEMS observation sheet</a></p>
+  </section>
+
+  <!-- Survey -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Ask</span><h2>Almost everyone was still going in person</h2></div>
+      <p>Stores were one side. Next we needed to know whether the problem was big enough to design for. Maybe most people had simply moved to online grocery. We shared a survey on social media, reaching at least 2,000 people, and got 132 replies.</p>
+      <p>They hadn't moved. Nearly all still shopped in person, most of them at supermarkets, and the top reason was wanting to pick the goods themselves. More than half didn't believe the stores' health rules were working.</p>
+    </div>
+    <div class="col stats" style="margin-top:32px" data-reveal>
+      <div class="stat"><b>93.9%</b><span>still shopped in person: 28.0% only in stores, 65.9% in stores and online</span></div>
+      <div class="stat"><b>79%</b><span>shopped at supermarkets, 104 of 132</span></div>
+      <div class="stat"><b>88</b><span>went to see and pick the goods themselves, the top reason</span></div>
+      <div class="stat"><b>57.2%</b><span>rated "the protocols are applied effectively" 1 to 3 out of 5</span></div>
+    </div>
+    <p class="cap"><b>132 replies, collected through social media.</b> Reasons were multiple choice; avoiding delivery waits (58) and enjoying the trip (51) came next. One limit we noted in the report: 84.1% of replies came from Greater Jakarta.</p>
+  </section>
+
+  <!-- Interviews -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Listen</span><h2>The worst moment wasn't the queue; it was the aisle</h2></div>
+      <p>The stores told us who shopped there: mostly young adults and homemakers. So we interviewed six people, three from each group, about how they shopped during the pandemic and what worried them, then mapped a trip step by step.</p>
+      <p>The queues were bad: shoppers felt anxious at the entrance and again at the till. But the lowest point came in between, in the aisles, where products everyone had touched sat on shelves and people squeezed past each other. And the decision that mattered most came before any of it: which store to go to, with nothing to judge it by.</p>
+    </div>
+    <div class="wide z" style="margin-top:48px" data-reveal>
+      <Win title="User journey map · young adults and homemakers" src={img('journey.webp')} alt="User journey map in six steps, from checking what's running low at home to going home after shopping. The emotion line starts happy, drops to anxious at the entrance queue, hits its lowest point while picking products in the aisles, rises a little at the till, and ends slightly anxious. Opportunity notes sit under steps 2 to 5." width={1568} height={1208} />
+    </div>
+    <p class="cap z"><b>The low point is step 4: finding the goods.</b> "Takut karena barang-barang yang dijual bebas disentuh…": scared because products can be touched by anyone, and you're forced to pass people in narrow aisles. The green notes are the opportunities; the first one, at step 2, is to know how crowded and safe a store is before choosing it.</p>
+  </section>
+
+  <!-- Decision 1 -->
+  <section class="sec">
+    <div class="col stack dec">
+      <span class="dnum" aria-hidden="true">1</span>
+      <div class="stack" style="gap:16px"><span class="pillk">Decision 1 of 3</span><h2>We couldn't make stores follow the rules, so we made the rules visible</h2></div>
+      <p>We grouped 33 notes from the interviews on an affinity diagram, one colour per person, so we could see how many people shared each problem. Five problems came out: crowds that are hard to avoid, fear of physical contact, no information about how safe a store is, rules that aren't enforced, and trips that need to be quicker.</p>
+      <p>Then we placed each on a value-and-feasibility matrix. Enforcing the rules landed bottom-left, lowest on feasibility: an app can't make a store cap its visitors. What an app can do is show which stores do. That reframed the product. Minits would tell you, before you leave home, how crowded a store is and which rules it follows, from reports by shoppers who were just there. For the fear of contact, we added self pick-up: order in the app, then collect at a counter or from your car.</p>
+    </div>
+    <div class="wide z pair" data-reveal>
+      <Win title="Affinity diagram · 6 interviews" src={img('affinity.webp')} alt="Affinity diagram titled Problem Grouping, with sticky notes in five groups: hard to avoid crowds (split into visitor density and queue length), fear of physical contact, lack of safety information, weak enforcement of protocols, and shopping needs to be more efficient. Each note colour stands for a different interviewee." width={1437} height={1568} />
+      <Win title="Prioritisation matrix · value and feasibility" src={img('matrix.webp')} alt="Prioritisation matrix with value to the user on the vertical axis and feasibility on the horizontal. Top right, in green: help users avoid crowds, and give information on a store's safety. Top left, orange: help users avoid physical contact. Bottom right, orange: make shopping more efficient. Bottom left, red: help enforce the protocols strictly." width={1498} height={1568} />
+    </div>
+    <p class="cap z"><b>From 33 notes to two features.</b> Green went first: crowd and safety information. Orange became self pick-up. Red, enforcing the protocols, was out of an app's reach. Board text is in Indonesian; the alt text has each group in English.</p>
+    <div class="col stack" style="margin-top:44px">
+      <p><b>What it cost.</b> Crowdsourced data is only as good as the people sending it. A store's status depends on shoppers taking a minute to report, so the app shows reports for seven days and leans on past patterns when they're thin. Whether enough people would actually report was the biggest open question, and a prototype test can't answer it.</p>
+    </div>
+  </section>
+
+  <!-- Decision 2 -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack dec">
+      <span class="dnum" aria-hidden="true">2</span>
+      <div class="stack" style="gap:16px"><span class="pillk">Decision 2 of 3</span><h2>Ten people a round, five from each group, new faces every time</h2></div>
+      <p>I planned the testing so the numbers would hold up and the stories would explain them. Before anyone touched the prototype, we checked it against Nielsen's 10 usability heuristics to catch the obvious problems ourselves.</p>
+      <p>Then came moderated tests. Nielsen's research says five users find most problems for one group, and three to four per group when there are two. We had two groups and chose five each, so ten people a round. Each tester did the same four missions on Maze, the four core flows, while one of us watched. We measured three ways: Maze's usability score for what they did, the Single Ease Question after each mission for how hard it felt, and the System Usability Scale at the end for the whole app. Three working designers reviewed each round too, every time different ones.</p>
+    </div>
+    <div class="mid z rounds" role="list" data-reveal>
+      {rounds.map((r, i) => (
+        <div class:list={['round', { last: i === rounds.length - 1 }]} role="listitem" style={`--i:${i}`}>
+          <div class="round-h"><b>{r.name}</b><span>{r.when}</span></div>
+          <ul role="list">{r.steps.map((s) => <li>{s}</li>)}</ul>
+          <p class="round-out">{r.out}</p>
+        </div>
+      ))}
+    </div>
+    <p class="cap z"><b>The test plan across three rounds.</b> Every round used the same four missions, so scores compare across rounds. SUS is out of 100 (68 is average), SEQ out of 7 (higher is easier), MAUS out of 100.</p>
+    <div class="wide z" style="margin-top:40px" data-reveal>
+      <Prints label="Round 1 usability test photos" photos={testPhotos} shape="square" cols={5} />
+    </div>
+    <p class="cap z"><b>Round 1, ten testers: remote or in person, whichever the tester could do.</b> Testers agreed to be photographed.</p>
+    <div class="col z stack" style="margin-top:44px">
+      <p><b>What it cost.</b> New people each round meant no one's score could be compared with their own earlier one, and five per group is small. So we treated the scores as direction, not proof, and looked at the heatmaps and recordings to find out why a number moved.</p>
+    </div>
+  </section>
+
+  <!-- Turning point -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Round 1</span><h2>Our own report form was collecting the wrong answer</h2></div>
+      <p>Round 1 went well on paper: SUS 79.75, above the average of 68. But two testers flagged the same problem, and we rated it high: on the report form, they didn't know whether to tap the health rules a store <i>followed</i> or the ones it <i>didn't</i>.</p>
+      <p>For most screens, that's a usability bug. For this one, it was the whole product. Every crowd level and every rule Minits shows comes from these reports. If people tap the wrong ones, the app tells the next shopper a store is safe when it isn't. We had built the information idea on a form that could invert its own data.</p>
+      <p>The fix was in the words. Each card's title became a question: "How crowded is it inside the store?", "Which health protocols are in place?", "Roughly how long is the queue?". In round 2, every tester completed the report mission, up from 9 of 10, and its score rose from 90 to 95.</p>
+    </div>
+    <div class="mid two-phones" data-reveal>
+      <figure>
+        <span class="dlabel"><i>1</i>Round 1 · a heading</span>
+        <Phone src={img('report-r1.webp')} alt="Round 1 report form for Carrefour Lebak Bulus: cards titled Keramaian (crowd), Protokol Kesehatan (health protocols) with six chips, four of them filled, and Waktu Tunggu Antrian (queue time) set to 12 minutes, then a Send button" width={600} height={1486} screen={600} />
+      </figure>
+      <figure>
+        <span class="dlabel blue"><i>2</i>Round 2 · a question</span>
+        <Phone src={img('report-r2.webp')} alt="Round 2 report form: the same cards, now titled as questions: How crowded is it inside the store?, Which health protocols are in place?, and Roughly how long is the queue?" width={600} height={1552} screen={600} />
+      </figure>
+    </div>
+    <p class="cap"><b>Same chips, a different question.</b> "Protokol Kesehatan" became "Protokol Kesehatan apa saja yang diterapkan?", which health protocols are in place. Filled chips now clearly mean "this store does it".</p>
+    <div class="col stack" style="margin-top:44px">
+      <p>The heatmaps found the rest. In the self pick-up mission, 2 of 10 testers reached the order page the long way, through a store's page, and spent 11.3 seconds on the home screen first: the self pick-up section sat below the fold. We moved it up. In round 2, time per screen in that mission fell from 4.8 to 2.9 seconds. And the smallest text, 8 px, went to 11 px after testers and an expert called it hard to read.</p>
+    </div>
+    <div class="mid z evo" data-reveal>
+      <figure><img src={img('home-wire.webp')} alt="Home wireframe: search, map, three supermarket rows, and a Self Pick Up banner cut off at the bottom" width="600" height="1296" loading="lazy" decoding="async" /><figcaption>Wireframe</figcaption></figure>
+      <figure><img src={img('home-r1.webp')} alt="Round 1 home: a map and three nearby supermarket cards fill the screen; the Self Pick Up banner only starts at the bottom edge" width="600" height="1296" loading="lazy" decoding="async" /><figcaption>Round 1</figcaption></figure>
+      <figure><img src={img('home-r2.webp')} alt="Round 2 home: a smaller map, nearby stores in a horizontal carousel, and the Self Pick Up banner with its button fully on screen; the report button now says Lapor" width="600" height="1296" loading="lazy" decoding="async" /><figcaption>Round 2 and 3</figcaption></figure>
+    </div>
+    <p class="cap"><b>Self pick-up, pulled above the fold.</b> Round 1 hid it under three store cards. Round 2 turned the stores into a carousel, so the banner and its "Lihat Pilihan Supermarket" (see stores) button fit on the first screen. The report button gained a label, "Lapor" (report).</p>
+  </section>
+
+  <!-- Decision 3 -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack dec">
+      <span class="dnum" aria-hidden="true">3</span>
+      <div class="stack" style="gap:16px"><span class="pillk">Decision 3 of 3</span><h2>Every finding got a severity, and not every finding got a fix</h2></div>
+      <p>Each round left a list: feedback from ten testers and three experts. We rated every item high, medium or low, grouped them again on an affinity diagram, and fixed from the top. Some we turned down on purpose.</p>
+      <ul class="points">
+        <li><b>Instant delivery,</b> suggested by an expert. Out of scope: we were designing for the trip to the store, not for delivery.</li>
+        <li><b>Free-text health rules in reports.</b> Typed answers can't be counted, and a store's status is a count of reports.</li>
+        <li><b>"How many people came with you?"</b> on the report. The crowd question already covered it.</li>
+        <li><b>Renaming the pick-up options.</b> We skipped it after round 1 as minor. A round 2 tester tripped over "In-store Pick Up" versus "Drive-thru" again, so round 3 renamed it "Drive-thru Pick Up". A finding that returns isn't minor.</li>
+      </ul>
+    </div>
+    <div class="mid z pair pair-boards" data-reveal>
+      <Win title="Fixes for round 2" src={img('fixes-r2.webp')} alt="Board titled Perbaikan (fixes) for round 2. High priority, done: explain whether highlighted protocols are the ones in place, and bigger text. Medium, done: change location manually, and easier access to self pick-up. Low, done: micro-interactions and a See all button. Crossed out: instant delivery." width={587} height={878} />
+      <figure class="protos">
+        <span class="dlabel"><i>3</i>Round 2 → 3 · text that isn't a link</span>
+        <div class="proto-pair">
+          <img src={img('protocol-r2.webp')} alt="Round 2 store page: the health protocols, queue time and pick-up options all set in green text next to green icons" width="600" height="488" loading="lazy" decoding="async" />
+          <img src={img('protocol-r3.webp')} alt="Round 3 store page: the same items as a list in black text with grey icons on the right, a protocol the store doesn't follow struck through" width="600" height="802" loading="lazy" decoding="async" />
+        </div>
+      </figure>
+    </div>
+    <p class="cap z"><b>Rated, then fixed in order.</b> Left: the round 2 list, with instant delivery crossed out. Right: two round 2 testers and an expert read the store page's green text as links. Round 3 set it in black, aligned the icons, and struck through rules a store doesn't follow, such as "Pengecekan Saturasi Oksigen" (oxygen checks).</p>
+  </section>
+
+  <!-- Final screens -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">The prototype</span><h2>Four flows, from choosing a store to collecting the bag</h2></div>
+      <p>The final prototype covers the four missions we tested: check a store's crowd and rules, report what you saw, order for pick-up, and show the QR code at the counter.</p>
+    </div>
+    <div class="wide phones4" data-reveal>
+      <figure>
+        <Phone src={img('home.webp')} alt="Minits home: a prompt asking how Carrefour Lebak Bulus is right now, with Later and Make a report; a map; nearby stores with crowd level, distance and rating; the Self Pick Up banner; supermarket brands; tips; a red Lapor (report) button; and the bottom navigation" width={750} height={2978} top={84} bottom={140} screen={600} auto />
+        <figcaption><b>Home.</b> Nearby stores, and a nudge to report.</figcaption>
+      </figure>
+      <figure>
+        <Phone src={img('detail.webp')} alt="Store page for Carrefour Lebak Bulus: photo, address, opening hours, crowd now (busy) with a remind-me button, an hourly crowd chart for Tuesday, the health protocols in place, the queue time of 3 to 5 minutes, pick-up options, an Order now button and alternative stores nearby" width={750} height={2436} top={92} screen={600} auto />
+        <figcaption><b>Store page.</b> Crowd by the hour, rules, queue.</figcaption>
+      </figure>
+      <figure>
+        <Phone src={img('report-r2.webp')} alt="The report form: crowd level, health protocols in place, and the queue time in minutes" width={600} height={1552} screen={600} />
+        <figcaption><b>Report.</b> Three questions, anonymous.</figcaption>
+      </figure>
+      <figure>
+        <Phone src={img('qr.webp')} alt="The order's QR code with the order number below it, to show at the pick-up counter" width={725} height={1568} screen={600} />
+        <figcaption><b>Pick-up.</b> Show the code, take the bag.</figcaption>
+      </figure>
+    </div>
+    <p class="cap"><b>Scroll inside the first two.</b> Store names and prices are the prototype's sample data. "Ramai" means busy; "Ingatkan saya" sets a reminder for a quieter hour.</p>
+  </section>
+
+  <!-- Result -->
+  <section class="sec">
+    <span class="dotfade"></span>
+    <div class="col z stack">
+      <div class="stack" style="gap:16px"><span class="pillk">Result</span><h2>Easier in round two, and 4th in the country</h2></div>
+      <p>From round 1 to round 2, with different testers, ease of use went up on both scales that ask people directly: SUS from 79.75 to 85.91, and SEQ from 6.15 to 6.43. The behavioural score barely moved, 90 to 91, and we said so in the report: one point, from a high start, isn't a finding.</p>
+      <p>The gap between our two groups closed too. In round 1 the young adults were the harsher graders, with an average SUS of 74 against 85.5 for the homemakers. In round 2 both sat at about 87.</p>
+    </div>
+    <div class="col z stats stats3" style="margin-top:28px" data-reveal>
+      <div class="stat"><b>85.91</b><span>SUS in round 2, up from 79.75; 68 is average</span></div>
+      <div class="stat"><b>6.43</b><span>SEQ out of 7, up from 6.15</span></div>
+      <div class="stat"><b>4th</b><span>of 500+ teams at Gemastik XIII, 2020</span></div>
+    </div>
+    <div class="col z miss" role="table" aria-label="Maze mission usability score per mission, round 1 and round 2" data-reveal>
+      <div class="miss-row miss-h" role="row"><span role="columnheader">Mission</span><span role="columnheader">Round 1</span><span role="columnheader">Round 2</span></div>
+      {missions.map((m) => (
+        <div class="miss-row" role="row">
+          <span role="cell">{m.name}</span>
+          <span role="cell">{m.r1}</span>
+          <span role="cell" class:list={{ up: m.r2 > m.r1, down: m.r2 < m.r1 }}>{m.r2}<i aria-hidden="true">{m.r2 > m.r1 ? '▲' : '▼'}</i></span>
+        </div>
+      ))}
+    </div>
+    <p class="cap z"><b>Score per mission, out of 100.</b> The report mission gained most, from the form fix. Checking a store dipped two points; the heatmap showed one tester picking the wrong branch of the same chain, which we put down to the task wording.</p>
+    <div class="col z stack" style="margin-top:40px">
+      <p>Round 3's fixes went into the final prototype without a third test. <span class="tbc">why: deadline?</span> Gemastik XIII drew more than 500 teams; Minits placed 4th.</p>
+    </div>
+  </section>
+
+  <!-- What I learned -->
+  <section class="sec">
+    <div class="col stack">
+      <div class="stack" style="gap:16px"><span class="pillk">What I learned</span><h2>The full process is rare; the habits travel</h2></div>
+      <p>In product work since, I've rarely had the time or budget for nine store visits and two rounds of twenty tests. But the habits from Minits stayed: look at the problem from more than one side before trusting it, rate a finding before fixing it, and report a one-point change as noise. <span class="tbc">in your words?</span></p>
+      <p class="quote">A form that collects your data is part of your research, so test it like one.</p>
+      <h3 style="margin-top:18px">What I'd do differently</h3>
+      <p>Test the riskiest assumption first. Everything in Minits depends on shoppers taking a minute to report, and we only ever tested whether they <i>could</i>, never whether they <i>would</i>. A quick diary study or a simple form shared outside a few stores would have told us. <span class="tbc">your view?</span></p>
+      <p class="fine">Gemastik (Pagelaran Mahasiswa Nasional bidang TIK) is Indonesia's national student ICT competition, run at the time by the Ministry of Education and Culture. Team Abstract was Abraham, Jose and Asti, supervised by Harry Budi Santoso, Ph.D. <span class="tbc">ok to name?</span> MAUS is Maze's usability score, built from success, misclicks and time on each screen; SUS is the System Usability Scale; SEQ the Single Ease Question. The six expert reviewers were product designers from Fabelio, Smartfren, Kargo Technologies, Pinhome, Ajaib and EndCorona. Figures come from the team's final report; screens and boards from the team's Figma files.</p>
+    </div>
+  </section>
+</CaseShell>
+
+<style>
+  .hero { padding-top: clamp(48px, 6vw, 70px); }
+  .fine { margin-top: 12px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .points li b { color: var(--ink); font-weight: 600; }
+
+  .dlabel { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #fff; box-shadow: var(--hair); font-size: 13px; font-weight: 500; color: var(--ink); }
+  .dlabel i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 10px var(--sans); font-style: normal; }
+  .dlabel.blue i { background: var(--blue); }
+
+  /* Decision numbers hang in the margin */
+  .dec { position: relative; }
+  .dnum { position: absolute; left: -118px; top: -14px; font-weight: 600; font-size: 96px; line-height: 1; letter-spacing: -.035em; color: var(--blue); }
+
+  /* Store audit grid */
+  .audit-wrap { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+  .audit { padding: 20px 22px; border-radius: 14px; background: #fff; box-shadow: var(--hair); }
+  .a-row { display: grid; grid-template-columns: minmax(96px, 1fr) repeat(11, 30px); gap: 4px; align-items: center; padding: 3px 0; }
+  .a-head { padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--rule); }
+  .a-store { font-size: 14px; color: var(--body); white-space: nowrap; }
+  .a-store b { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-right: 4px; border-radius: 5px; background: var(--page); font-size: 12px; font-weight: 600; color: var(--ink); }
+  .a-head .a-store { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .a-rule { font-size: 11.5px; font-weight: 600; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+  .a-rule.key { color: #c0362c; }
+  .a-cell { display: block; justify-self: center; width: 22px; height: 22px; border-radius: 6px; }
+  .a-cell.ok { background: #d9eeff; box-shadow: inset 0 0 0 1px #b6dbff; }
+  .a-cell.ok::after { content: ''; display: block; width: 8px; height: 8px; margin: 7px auto 0; border-radius: 50%; background: var(--blue); }
+  .a-cell.no { background: #fde2df; box-shadow: inset 0 0 0 1px #f6b9b2; position: relative; }
+  .a-cell.no::before, .a-cell.no::after { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; border-radius: 1px; background: #c0362c; transform: translate(-50%, -50%) rotate(45deg); }
+  .a-cell.no::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .a-cell.na { background: repeating-linear-gradient(135deg, #f1f1f4 0 4px, #e6e6ea 4px 8px); }
+  .a-row .a-cell.key { outline: 2px solid rgba(192, 54, 44, .0); }
+  .a-row:not(.a-head) .a-cell.key.no { box-shadow: inset 0 0 0 1.5px #e07a6f; }
+  .a-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+  .a-legend { display: inline-flex; align-items: center; gap: 6px; }
+  .a-legend .a-cell { width: 16px; height: 16px; border-radius: 4px; }
+  .a-legend .a-cell.ok::after { width: 6px; height: 6px; margin-top: 5px; }
+  .a-legend .a-cell.no::before, .a-legend .a-cell.no::after { width: 8px; }
+  .a-callout { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: #fde2df; color: #9b2a21; font-size: 13px; }
+  .a-callout b { font-weight: 600; }
+  .a-key { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+  .a-key li { display: flex; gap: 10px; }
+  .a-key b { flex: none; width: 2em; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .a-key li.key { color: #9b2a21; }
+  .a-key li.key b { color: #c0362c; }
+  :global(.js) .audit-wrap[data-reveal] .a-cell.no { transition: transform .35s var(--ease), opacity .35s var(--ease); transition-delay: calc(300ms + var(--i, 0) * 70ms); }
+  :global(.js) .audit-wrap[data-reveal]:not(.is-in) .a-row .a-cell.no { opacity: 0; transform: scale(.6); }
+  .a-row { --i: 0; }
+
+  /* Pairs of boards */
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; margin-top: 48px; }
+  .pair :global(.win) { width: 100%; }
+  .pair-boards { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .protos { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .proto-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; width: 100%; }
+  .proto-pair img { width: 100%; height: auto; border-radius: 12px; background: #fff; box-shadow: var(--shadow-win); }
+
+  /* Test plan */
+  .rounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
+  .round { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 14px; background: #fff; box-shadow: var(--hair); }
+  .round.last { background: transparent; box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .round-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .round-h b { font-size: 17px; font-weight: 600; }
+  .round-h span { font-size: 13px; color: var(--muted); }
+  .round ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .round li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.45; color: var(--body); }
+  .round li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+  .round.last li::before { background: var(--muted-2); }
+  .round-out { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .round.last .round-out { color: var(--muted); }
+  :global(.js) .rounds[data-reveal] .round { opacity: 0; transform: translateY(10px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(150ms + var(--i) * 180ms); }
+  :global(.js) .rounds[data-reveal].is-in .round { opacity: 1; transform: none; }
+
+  /* Phones side by side */
+  .two-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 48px; margin-top: 48px; }
+  .two-phones figure, .phones4 figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .two-phones .dlabel { align-self: center; }
+  .phones4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+  .phones4 :global(.phone) { width: 100%; }
+  .phones4 figcaption { margin-top: 16px; font-size: 14px; line-height: 1.45; color: var(--muted); text-align: center; }
+  .phones4 figcaption b { color: var(--ink); font-weight: 600; }
+
+  /* Home across iterations */
+  .evo { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); justify-content: center; gap: 28px; margin-top: 44px; }
+  .evo figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .evo img { width: 100%; height: auto; border-radius: 22px; background: #fff; box-shadow: 0 0 0 6px #0b0b0c, 0 18px 40px rgba(0, 0, 0, .18); }
+  .evo figcaption { margin-top: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+
+  /* Mission table */
+  .miss { margin-top: 20px; border-radius: 12px; background: #fff; box-shadow: var(--hair); overflow: hidden; }
+  .miss-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; gap: 12px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--body); font-variant-numeric: tabular-nums; }
+  .miss-row span:not(:first-child) { text-align: right; }
+  .miss-h { border-top: 0; background: #fafafb; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .miss-row .up { color: #0f6e4c; font-weight: 600; }
+  .miss-row .down { color: #9b2a21; font-weight: 600; }
+  .miss-row i { margin-left: 5px; font-size: 10px; font-style: normal; }
+  .stats3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  @media (max-width: 1180px) {
+    .dnum { position: static; display: block; font-size: 64px; margin-bottom: -6px; }
+  }
+  @media (max-width: 1000px) {
+    .phones4 { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; row-gap: 40px; }
+    .audit-wrap { grid-template-columns: minmax(0, 1fr); }
+    .a-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 20px; }
+  }
+  @media (max-width: 860px) {
+    .pair, .pair-boards { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .rounds { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .audit { padding: 14px 12px; }
+    .a-row { grid-template-columns: minmax(72px, 1fr) repeat(11, 19px); gap: 2px; }
+    .a-store { font-size: 12.5px; }
+    .a-store b { width: 16px; height: 16px; margin-right: 3px; border-radius: 4px; font-size: 10px; }
+    .a-cell { width: 18px; height: 18px; border-radius: 5px; }
+    .a-cell.ok::after { width: 6px; height: 6px; margin-top: 6px; }
+    .a-cell.no::before, .a-cell.no::after { width: 9px; }
+    .a-rule { font-size: 10px; }
+    .a-callout { margin-left: 0; }
+    .a-key { grid-template-columns: minmax(0, 1fr); }
+    .two-phones { grid-template-columns: minmax(0, 1fr); gap: 36px; justify-items: center; }
+    .two-phones figure { width: min(300px, 100%); }
+    .phones4 { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+    .phones4 figure { width: min(300px, 100%); }
+    .evo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .evo img { border-radius: 14px; box-shadow: 0 0 0 4px #0b0b0c, 0 10px 24px rgba(0, 0, 0, .16); }
+    .evo figcaption { font-size: 12px; text-align: center; }
+    .stats3 { grid-template-columns: minmax(0, 1fr); }
+    .miss-row { grid-template-columns: minmax(0, 1fr) 56px 56px; padding: 11px 14px; font-size: 14px; }
+  }
+</style>

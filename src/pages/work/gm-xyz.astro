@@ -15,10 +15,10 @@ import GmViewers from '../../components/gm/GmViewers.astro';
 
 const img = (f: string) => `/images/work/gm-xyz/${f}`;
 const onboarding = [
-  { src: 'connect-wallet.webp', w: 546, h: 1568, alt: 'A profile dimmed behind a sheet asking to connect a Phantom wallet to start creating a gm link.', cap: 'Connect a Phantom wallet' },
-  { src: 'claim.webp', w: 724, h: 1568, alt: 'Start by creating your personal link: a gm.xyz/ field with a mint check and a Create my Link button.', cap: 'Claim gm.xyz/yourname' },
-  { src: 'add-links.webp', w: 506, h: 1568, alt: 'Great! Time to add links and media into your page: empty slots for social media and media, with an Add menu.', cap: 'Add links and media' },
-  { src: 'edit-profile.webp', w: 446, h: 1568, alt: 'The owner view of a profile with drag handles on the links and delete, edit and done buttons.', cap: 'Arrange your own page' },
+  { src: 'connect-wallet.webp', w: 786, h: 2258, top: 106, bottom: 900, alt: 'A profile dimmed behind a sheet asking to connect a Phantom wallet to start creating a gm link.', cap: 'Connect a Phantom wallet' },
+  { src: 'claim.webp', w: 786, h: 1704, top: 108, bottom: 0, alt: 'Start by creating your personal link: a gm.xyz/ field with a mint check and a Create my Link button.', cap: 'Claim gm.xyz/yourname' },
+  { src: 'add-links.webp', w: 786, h: 2440, top: 120, bottom: 300, alt: 'Great! Time to add links and media into your page: empty slots for social media and media, with an Add menu.', cap: 'Add links and media' },
+  { src: 'edit-profile.webp', w: 786, h: 2768, top: 84, bottom: 200, alt: 'The owner view of a profile with drag handles on the links and delete, edit and done buttons.', cap: 'Arrange your own page' },
 ];
 ---
 <CaseShell
@@ -32,11 +32,11 @@ const onboarding = [
     <span class="dotfade"></span>
     <div class="col z stack" style="gap:26px">
       <a class="back" href="/#studio">← All work</a>
-      <span class="kick">Case study · Freelance · gm.xyz · <span class="tbc">[Year]</span> · Shut down</span>
+      <span class="kick">Case study · Freelance · gm.xyz · 2024 · Shut down</span>
       <h1>One gm link for your whole Web3 self</h1>
       <p class="lede">gm.xyz was a link-in-bio for Web3: one gm.xyz link for your socials, projects and NFTs, with a coffee button that takes tips in SOL or USDC. I designed the web app, mobile first. The service has since shut down.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Product designer, freelance, for <span class="tbc">[client]</span></dd></div>
+        <div><dt>Role</dt><dd>Product designer, freelance, for Techtonix</dd></div>
         <div><dt>Scope</dt><dd>117 mobile and 55 desktop frames</dd></div>
         <div><dt>Built on</dt><dd>Solana · Phantom · SOL and USDC</dd></div>
         <div><dt>Status</dt><dd>Shut down</dd></div>
@@ -104,7 +104,7 @@ const onboarding = [
     <div class="wide phones" data-reveal>
       {onboarding.map((p) => (
         <figure class="ph">
-          <Phone src={img(p.src)} alt={p.alt} width={p.w} height={p.h} screen={560} />
+          <Phone src={img(p.src)} alt={p.alt} width={p.w} height={p.h} top={p.top} bottom={p.bottom} screen={560} />
           <figcaption>{p.cap}</figcaption>
         </figure>
       ))}
@@ -125,7 +125,7 @@ const onboarding = [
     <div class="mid z tipjar" data-reveal>
       <div class="tip-col"><GmTip /></div>
       <figure class="ph lb">
-        <Phone src={img('leaderboard.webp')} alt="Top Tippers for Luke Moradavis: a podium for the top three tippers by wallet address and a ranked list below." width={575} height={1568} screen={560} />
+        <Phone src={img('leaderboard.webp')} alt="Top Tippers for Luke Moradavis: a podium for the top three tippers by wallet address and a ranked list below." width={786} height={2144} top={108} screen={560} />
         <figcaption>Every tip lands on the creator's leaderboard: a podium for the top three, the full list, and a History tab.</figcaption>
       </figure>
     </div>
@@ -162,10 +162,11 @@ const onboarding = [
   <!-- 7 · Looking back -->
   <section class="sec">
     <div class="col stack">
-      <div class="stack" style="gap:16px"><span class="pillk">Looking back</span><h2><span class="tbc wrap">[What a shut-down product taught me]</span></h2></div>
-      <p>gm.xyz has since shut down. <span class="tbc wrap">[Why it closed, if you want to say]</span></p>
-      <p><span class="tbc wrap">[What you'd keep: e.g. the one-job mint, or the dollar-first tip sheet]</span></p>
-      <p><span class="tbc wrap">[What you'd do differently next time]</span></p>
+      <div class="stack" style="gap:16px"><span class="pillk">Looking back</span><h2>I designed the start; the file had to carry the rest</h2></div>
+      <p>My part was the initial design. I handed the file to Techtonix and moved on, and gm.xyz shut down some time after I left. I wasn't there for that, so I won't guess at why.</p>
+      <p>What I'd keep are the two calls that make it feel less like crypto: a mint that only ever marks the next step, and a tip sheet that starts in dollars. Both let someone who isn't a trader use a Web3 product like an ordinary one.</p>
+      <h3 style="margin-top:18px">What I'd do differently</h3>
+      <p>I never saw how people used it. Next time, even on a design-only contract, I'd agree on a few things to measure before handoff, such as how many visitors who open the tip sheet actually send, and ask to see those numbers a month after launch. <span class="tbc">draft: is this true for you?</span></p>
       <p class="fine">Screens are from the project's Figma file with its mock data: “Luke Moradavis” and the wallet addresses are placeholders. The coded demos rebuild the designs in the browser; their balances and the SOL rate are mock values.</p>
     </div>
   </section>
