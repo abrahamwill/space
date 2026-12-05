@@ -15,13 +15,16 @@ export type StageId = 'goko' | 'nusa' | 'gm' | 'ph' | 'pet';
 const IMG = '/images/thumbs';
 const SHADOW = '0 1.6cqw 5cqw rgba(0,0,0,.28)';
 
-/** Each brand's primary colour, picked to contrast with the app's own background. */
+/**
+ * Each project's stage: a second colour from its own app (palette A), so the five read as distinct
+ * while staying true to each product.
+ */
 export const STAGE_BG: Record<StageId, string> = {
-  goko: '#159467', // GokoMart --g; its apps are white
+  goko: '#ffcd49', // GokoMart --coin, the GokoKoin yellow; its apps are white
   nusa: '#057a55', // NusaFinance, the deep end of its --n-cta gradient; its app is near-black
-  gm: '#80ffd6', // gm.xyz --gm-mint; its app is near-black
-  ph: '#5b4cff', // Prototype Hub --p-violet; its app is light
-  pet: '#c6913d', // the pet game's town-button amber; the game screen is dark
+  gm: '#9945ff', // gm.xyz, the Solana purple from its tipping colours; its app is near-black
+  ph: '#ff8a3d', // Prototype Hub --p-tangerine, its live-cursor colour; its app is light
+  pet: '#40485c', // the pet game's night-scene slate (sampled); the game screen is dark
 };
 
 /** Start offsets so a grid of stages never moves in step. */
@@ -47,8 +50,8 @@ const STAGES: Record<StageId, string> = {
   goko: [
     win({ img: `${IMG}/goko-portal.webp`, box: 'left:9cqw;top:10cqw;width:62cqw', ratio: '1194/780' }),
     phone({ img: `${IMG}/goko-app.webp`, box: 'left:68cqw;top:10cqw;width:20cqw', cls: 'tsg-phone' }),
-    `<span class="tsg-tap" style="position:absolute;left:53.6cqw;top:20.9cqw;width:6cqw;height:6cqw;border-radius:50%;border:.5cqw solid #fff;box-sizing:border-box;transform:translate(-50%,-50%);opacity:0"></span>`,
-    `<span class="tsg-cx" style="position:absolute;left:51cqw;top:18.3cqw;width:5.2cqw;height:5.2cqw;opacity:0"><img class="tsg-cy" src="/images/thumbs/gokokoin.svg" alt="" style="display:block;width:100%;height:100%;filter:drop-shadow(0 .5cqw .8cqw rgba(0,0,0,.25))"></span>`,
+    `<span class="tsg-tap" style="position:absolute;left:53.6cqw;top:20.9cqw;width:6cqw;height:6cqw;border-radius:50%;border:.5cqw solid #0f6e4c;box-sizing:border-box;transform:translate(-50%,-50%);opacity:0"></span>`,
+    `<span class="tsg-cx" style="position:absolute;left:51cqw;top:18.3cqw;width:5.2cqw;height:5.2cqw;opacity:0"><img class="tsg-cy" src="/images/thumbs/gokokoin.svg" alt="" style="display:block;width:100%;height:100%;filter:drop-shadow(0 0 .25cqw rgba(120,72,0,.55)) drop-shadow(0 .6cqw 1cqw rgba(90,50,0,.35))"></span>`,
   ].join(''),
   // NusaFinance, rupiah to DeFi: the web app drifts, the on-ramp card floats, the Rp-to-coin swap turns.
   nusa: [
@@ -69,7 +72,7 @@ const STAGES: Record<StageId, string> = {
     `<span class="tsp-cur" style="position:absolute;left:5cqw;top:9cqw;transform:translate(30cqw,24cqw)">${liveCursor('Tari', '#ff8a3d')}</span>`,
   ].join(''),
   // Pet game, in your hands: the phone sways like it's being played and the room drifts on screen.
-  pet: `<div class="tsq-phone" style="position:absolute;left:15cqw;top:12.2cqw;width:70cqw;box-sizing:border-box;padding:.9cqw;border-radius:4cqw;background:#151517;box-shadow:${SHADOW};transform:rotate(-3deg)"><div style="border-radius:3.1cqw;overflow:hidden"><img class="tsq-room" src="${IMG}/pet-room.webp" alt="" loading="lazy" decoding="async" style="display:block;width:100%;aspect-ratio:900/507;object-fit:cover;transform:scale(1.12)"></div></div>`,
+  pet: `<div class="tsq-phone" style="position:absolute;left:15cqw;top:12.2cqw;width:70cqw;box-sizing:border-box;padding:.9cqw;border-radius:4cqw;background:#151517;box-shadow:0 0 0 .25cqw rgba(255,255,255,.16),${SHADOW};transform:rotate(-3deg)"><div style="border-radius:3.1cqw;overflow:hidden"><img class="tsq-room" src="${IMG}/pet-room.webp" alt="" loading="lazy" decoding="async" style="display:block;width:100%;aspect-ratio:900/507;object-fit:cover;transform:scale(1.12)"></div></div>`,
 };
 
 /** The stage for a work entry (content collection id) or a lab project. */
